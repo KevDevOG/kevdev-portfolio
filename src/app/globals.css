@@ -23,6 +23,16 @@
   --font-sans: var(--font-bricolage), system-ui, sans-serif;
 }
 
+/* Mientras llega la letra buena, los titulares usan otra con su mismo ancho y no hay salto */
+@font-face {
+  font-family: "Titular de reserva";
+  src: local("Arial"), local("Liberation Sans"), local("Roboto"), local("Roboto-Regular");
+  size-adjust: 82%;
+  ascent-override: 113.4%;
+  descent-override: 32.9%;
+  line-gap-override: 0%;
+}
+
 @layer base {
   html {
     color-scheme: light;
@@ -73,6 +83,7 @@
 
   /* Titulares de cartel: condensados, muy gruesos y muy grandes */
   .cartel {
+    font-family: "Bricolage Grotesque", "Titular de reserva", var(--font-sans);
     font-weight: 800;
     font-stretch: 84%;
     line-height: 0.88;
@@ -81,6 +92,7 @@
   }
 
   .titulo {
+    font-family: "Bricolage Grotesque", "Titular de reserva", var(--font-sans);
     font-weight: 800;
     font-stretch: 84%;
     font-size: clamp(3rem, 1.6rem + 5.6vw, 6.75rem);
