@@ -19,19 +19,21 @@ export default function Header() {
 
   return (
     <header
-      className="sticky top-0 z-20 border-b border-arena bg-white"
+      className="sobre-color sticky top-0 z-20 bg-cobalto text-white"
       onKeyDown={(event) => event.key === "Escape" && close()}
     >
       <a
         href="#contenido"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-30 focus:bg-white focus:px-4 focus:py-2"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-30 focus:bg-tinta focus:px-4 focus:py-2"
       >
         {t("skip")}
       </a>
       <div className="marco flex min-h-16 items-center justify-between gap-3 lg:min-h-18">
-        <Link href="/" aria-label={t("home")} className="flex min-h-11 items-center gap-2.5">
-          <Image src="/brand/kevdev-mark.png" alt="" width={45} height={28} />
-          <span className="whitespace-nowrap font-semibold tracking-tight">KevDev Studio</span>
+        <Link href="/" aria-label={t("home")} className="flex min-h-11 items-center gap-2">
+          <span className="flex h-9 w-12 items-center justify-center rounded-md bg-white">
+            <Image src="/brand/kevdev-mark.png" alt="" width={36} height={22} />
+          </span>
+          <span className="whitespace-nowrap font-extrabold tracking-tight lg:text-lg">KevDev Studio</span>
         </Link>
 
         <nav aria-label={t("main")} className="hidden items-center gap-7 lg:flex">
@@ -39,17 +41,17 @@ export default function Header() {
             <Link
               key={hash}
               href={{ pathname: "/", hash }}
-              className="flex min-h-11 items-center font-medium underline-offset-8 hover:underline"
+              className="flex min-h-11 items-center font-semibold underline-offset-8 hover:underline"
             >
               {t(label)}
             </Link>
           ))}
-          <Link href={{ pathname: "/", hash: "contacto" }} className="boton ml-2 min-h-11! px-5! py-2!">
+          <Link href={{ pathname: "/", hash: "contacto" }} className="boton ml-2 min-h-11! bg-amarillo! px-5! py-2! text-base! text-tinta!">
             {t("cta")}
           </Link>
         </nav>
 
-        <div className="flex items-center gap-4 lg:hidden">
+        <div className="flex items-center gap-3 lg:hidden">
           <Link
             href={{ pathname: "/", hash: "contacto" }}
             onClick={close}
@@ -62,21 +64,21 @@ export default function Header() {
             aria-expanded={open}
             aria-controls="menu"
             onClick={() => setOpen(!open)}
-            className="min-h-11 min-w-16 cursor-pointer rounded-[4px] border border-tinta px-3 font-semibold"
+            className="min-h-11 min-w-16 cursor-pointer rounded-full border-2 border-white px-3 font-bold"
           >
             {open ? t("close") : t("open")}
           </button>
         </div>
       </div>
 
-      <nav id="menu" aria-label={t("main")} hidden={!open} className="border-t border-arena lg:hidden">
+      <nav id="menu" aria-label={t("main")} hidden={!open} className="lg:hidden">
         <ul className="marco py-3">
           {sections.map(({ hash, label }) => (
             <li key={hash}>
               <Link
                 href={{ pathname: "/", hash }}
                 onClick={close}
-                className="flex min-h-14 items-center text-2xl font-semibold tracking-tight"
+                className="flex min-h-14 items-center text-3xl font-extrabold tracking-tight"
               >
                 {t(label)}
               </Link>

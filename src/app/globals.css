@@ -4,22 +4,25 @@
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
-  --color-tinta: #15212c;
-  --color-tinta-suave: #4a5661;
-  --color-cobalto: #204fd8;
-  --color-cobalto-oscuro: #183ca6;
-  --color-cobalto-claro: #9db4ff;
-  --color-arena: #e6e0d4;
-  --color-marfil: #f7f5ef;
-  --color-borde: #7c8288;
+  --color-black: #000000;
+  --color-tinta: #10151f;
+  --color-tinta-suave: #4b5362;
+  --color-cobalto: #2450f5;
+  --color-cobalto-oscuro: #173bc4;
+  --color-amarillo: #ffc928;
+  --color-amarillo-oscuro: #e0a900;
+  --color-naranja: #ff6a3d;
+  --color-lila: #c9b6ff;
+  --color-rosa: #ffb8d2;
+  --color-niebla: #eef1f8;
+  --color-borde: #747b88;
   --color-error: #a8281e;
   --color-transparent: transparent;
   --color-current: currentColor;
 }
 
 @theme inline {
-  --font-sans: var(--font-manrope), system-ui, sans-serif;
-  --font-voz: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-bricolage), system-ui, sans-serif;
 }
 
 @layer base {
@@ -51,8 +54,14 @@
     outline-offset: 3px;
   }
 
-  .sobre-tinta :focus-visible {
+  .sobre-tinta :focus-visible,
+  .sobre-color :focus-visible {
     outline-color: var(--color-white);
+  }
+
+  .bg-amarillo :focus-visible,
+  .mostrador :focus-visible {
+    outline-color: var(--color-tinta);
   }
 }
 
@@ -64,81 +73,197 @@
     padding-inline: 1.25rem;
   }
 
+  /* Titulares de cartel: condensados, muy gruesos y muy grandes */
+  .cartel {
+    font-weight: 800;
+    font-stretch: 84%;
+    line-height: 0.88;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
+  }
+
   .titulo {
-    font-weight: 600;
-    font-size: clamp(2rem, 1.35rem + 2.7vw, 3.75rem);
-    line-height: 1.06;
-    letter-spacing: -0.03em;
+    font-weight: 800;
+    font-stretch: 84%;
+    font-size: clamp(3rem, 1.6rem + 5.6vw, 6.75rem);
+    line-height: 0.9;
+    letter-spacing: -0.026em;
   }
 
   .voz {
-    font-family: var(--font-voz);
-    font-weight: 500;
+    font-weight: 700;
     font-size: clamp(1.625rem, 1.35rem + 1.15vw, 2.5rem);
-    line-height: 1.18;
-    letter-spacing: -0.012em;
+    line-height: 1.06;
+    letter-spacing: -0.022em;
   }
 
   .boton {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 3.25rem;
-    padding: 0.75rem 1.5rem;
-    border-radius: 4px;
-    background: var(--color-cobalto);
+    min-height: 3.75rem;
+    padding: 0.75rem 2rem;
+    border-radius: 999px;
+    background: var(--color-tinta);
     color: var(--color-white);
-    font-weight: 600;
-    transition: background-color 150ms;
+    font-weight: 700;
+    font-size: 1.25rem;
+    white-space: nowrap;
+    transition: transform 160ms, background-color 160ms;
   }
 
   .boton:hover {
-    background: var(--color-cobalto-oscuro);
+    background: #000;
+    transform: scale(1.04);
+  }
+
+  .boton:active {
+    transform: scale(0.97);
   }
 
   .enlace {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: underline;
     text-decoration-thickness: 2px;
-    text-decoration-color: var(--color-cobalto);
-    text-underline-offset: 0.35em;
+    text-underline-offset: 0.3em;
   }
 
   .enlace:hover {
     text-decoration-thickness: 4px;
   }
 
-  .sobre-tinta .enlace {
-    text-decoration-color: var(--color-cobalto-claro);
-  }
-
-  /* El mostrador: la superficie que separa y une los dos lados */
+  /* El mostrador: la superficie donde se apoya todo */
   .mostrador {
     position: relative;
-    z-index: 2;
-    background: var(--color-cobalto);
-    height: 2.75rem;
+    z-index: 4;
+    background: var(--color-amarillo);
+    border-top: 10px solid var(--color-amarillo-oscuro);
+    color: var(--color-tinta);
+  }
+
+  /* Las notas de los clientes, encima del mostrador */
+  .mesa {
+    --ancho: 9.75rem;
+    --alto: 4.5rem;
+    position: absolute;
+    z-index: 3;
+    inset: 0 0.75rem;
+    pointer-events: none;
+    list-style: none;
+  }
+
+  .nota {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--ancho);
+    height: var(--alto);
+    perspective: 900px;
+    pointer-events: auto;
+    user-select: none;
+    will-change: transform;
+    /* Sin JavaScript las notas aparecen ya colocadas y con la solución a la vista */
+    transform: translate(
+      calc(mod(var(--i), 2) * (var(--ancho) + 10px)),
+      calc(round(down, var(--i) / 2, 1) * (var(--alto) + 10px))
+    );
+    transition: transform 620ms cubic-bezier(0.3, 1.35, 0.5, 1) calc(var(--i) * 55ms);
+  }
+
+  .nota-giro {
+    display: block;
+    position: relative;
+    height: 100%;
+    transform-style: preserve-3d;
+    transform: rotateY(180deg);
+    transition: transform 480ms ease-in-out calc(240ms + var(--i) * 70ms);
+  }
+
+  .mesa[data-orden="false"][data-ready="true"] .nota-giro {
+    transform: none;
+    transition-delay: 0ms;
+  }
+
+  .mesa[data-orden="false"][data-ready="true"] .nota {
+    cursor: grab;
+  }
+
+  .mesa[data-orden="false"][data-ready="true"] .nota:active {
+    cursor: grabbing;
+  }
+
+  .nota-cara {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0.875rem;
+    color: var(--color-tinta);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    backface-visibility: hidden;
+    box-shadow: 0 6px 14px rgb(0 0 0 / 0.22);
+  }
+
+  .nota-dorso {
+    transform: rotateY(180deg);
+    background: var(--color-amarillo);
   }
 
   @media (min-width: 1024px) {
-    .mostrador {
-      height: 3.5rem;
+    .mesa {
+      --ancho: 14.25rem;
+      --alto: 6.75rem;
+      inset: 0 max(1.25rem, calc((100% - 1240px) / 2)) 0 auto;
+      width: min(56vw, 45.5rem);
+    }
+
+    .nota-cara {
+      padding: 0.75rem 1.25rem;
+      font-size: 1.5rem;
     }
   }
 
-  /* La nota: el dato que pasa de un lado a otro */
-  .nota {
-    background: var(--color-marfil);
-    color: var(--color-tinta);
-    padding: 1rem 1.25rem;
-    font-family: var(--font-voz);
-    font-weight: 500;
-    font-size: 1.25rem;
-    line-height: 1.25;
-    border: 1px solid var(--color-tinta);
+  /* Mientras se carga la física no se enseñan las notas colocadas */
+  @media (scripting: enabled) {
+    .mesa[data-ready="false"] {
+      visibility: hidden;
+    }
+  }
+
+  .timbre:active .timbre-pulsador {
+    transform: translateY(5px);
+  }
+
+  [data-suena="true"] .timbre-pulsador {
+    animation: pulsar 260ms ease-out;
+  }
+
+  [data-suena="true"] .timbre-campana {
+    transform-origin: 50% 80%;
+    animation: vibrar 420ms ease-out;
+  }
+
+  /* Los carteles de proyecto se estiran al entrar y su captura sube al mostrador */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .estira {
+        animation: estirar linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 45%;
+      }
+
+      .asoma {
+        animation: asomar ease-out both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 90%;
+      }
+    }
   }
 
   /* Selector de perspectiva */
@@ -146,29 +271,28 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 3rem;
-    padding: 0.5rem 0.75rem;
-    border-radius: 4px;
-    border: 2px solid var(--color-white);
-    color: var(--color-white);
-    font-weight: 600;
-    font-size: 0.9375rem;
-    line-height: 1.2;
+    min-height: 3.25rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 3px solid var(--color-tinta);
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.1;
     text-align: center;
     cursor: pointer;
   }
 
   .lado:hover {
-    background: var(--color-cobalto-oscuro);
+    background: var(--color-white);
   }
 
   input:checked + .lado {
-    background: var(--color-white);
-    color: var(--color-tinta);
+    background: var(--color-tinta);
+    color: var(--color-white);
   }
 
   input:focus-visible + .lado {
-    outline: 3px solid var(--color-white);
+    outline: 3px solid var(--color-tinta);
     outline-offset: 3px;
   }
 
@@ -176,11 +300,27 @@
     position: absolute;
     top: 50%;
     right: 1.25rem;
-    height: 4.5rem;
     display: flex;
     align-items: center;
-    transform: translateY(calc(-50% + var(--cruce)));
-    transition: transform 240ms ease-in-out;
+    width: max-content;
+    max-width: 15rem;
+    min-height: 4.75rem;
+    padding: 0.75rem 1.25rem;
+    background: var(--color-naranja);
+    color: var(--color-tinta);
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    box-shadow: 0 10px 22px rgb(0 0 0 / 0.25);
+    transform: translateY(calc(-50% + var(--cruce))) rotate(var(--giro));
+    transition: transform 460ms cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+
+  @media (min-width: 640px) {
+    .nota-viajera {
+      max-width: none;
+    }
   }
 
   .campo {
@@ -198,11 +338,45 @@
   }
 }
 
+@keyframes pulsar {
+  40% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes vibrar {
+  20% {
+    transform: rotate(-4deg);
+  }
+  45% {
+    transform: rotate(3.5deg);
+  }
+  70% {
+    transform: rotate(-2deg);
+  }
+}
+
+@keyframes estirar {
+  from {
+    font-stretch: 75%;
+  }
+  to {
+    font-stretch: 100%;
+  }
+}
+
+@keyframes asomar {
+  from {
+    transform: translateY(45%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     transition-duration: 0ms !important;
+    transition-delay: 0ms !important;
     animation-duration: 0ms !important;
   }
 }

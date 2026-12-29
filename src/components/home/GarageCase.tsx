@@ -30,9 +30,9 @@ export default function GarageCase() {
     <ol className="space-y-5">
       {([1, 2, 3] as const).map((n) => (
         <li key={n} className="grid grid-cols-[1.75rem_1fr]">
-          <span aria-hidden="true" className="font-voz text-xl leading-7">{n}</span>
+          <span aria-hidden="true" className="text-xl font-bold leading-7">{n}</span>
           <p>
-            <strong className="block font-semibold">{t(`${prefix}${n}_t`)}</strong>
+            <strong className="block font-bold">{t(`${prefix}${n}_t`)}</strong>
             {t(`${prefix}${n}`)}
           </p>
         </li>
@@ -41,30 +41,42 @@ export default function GarageCase() {
   );
 
   return (
-    <section id="garage-studios" aria-labelledby="garage-titulo">
+    <section id="garage-studios" aria-labelledby="garage-titulo" className="overflow-hidden bg-white">
       <noscript>
         {/* La capa `theme` va antes que `base`: su !important gana al [hidden] de Tailwind */}
         <style>{`@layer theme{#garage-studios [data-detalle]{display:grid!important}#garage-studios [data-resumen],#garage-studios fieldset{display:none!important}#garage-studios [data-banda]{min-height:4.5rem}}`}</style>
       </noscript>
 
-      <div className="marco grid gap-x-10 gap-y-5 pt-18 lg:grid-cols-12 lg:pt-30">
-        <h2 id="garage-titulo" className="titulo max-w-[17ch] lg:col-span-8">{t("title")}</h2>
-        <div className="lg:col-span-4 lg:self-end">
+      <div className="marco pt-14 lg:pt-20">
+        <h2 id="garage-titulo">
+          <span className="cartel estira block text-[clamp(5rem,24vw,17rem)]">Garage Studios</span>
+          <span className="voz mt-6 block max-w-[24ch] lg:mt-8">{t("title")}</span>
+        </h2>
+        <div className="mt-5 max-w-[56ch] text-lg lg:max-w-[27rem]">
           <p>{t("intro")}</p>
           <a href="https://garagestudios.es/" target="_blank" rel="noopener noreferrer" className="enlace mt-1">
             {t("visit")}
           </a>
         </div>
+        {/* En escritorio la portada real sale por el borde derecho, junto al texto */}
+        <Image
+          src="/projects/garage-portada.webp"
+          alt={t("home_alt")}
+          width={1920}
+          height={1000}
+          sizes="(min-width: 1024px) 780px, 100vw"
+          className="asoma mt-9 w-full rounded-xl lg:-mt-72 lg:mr-[-6rem] lg:ml-auto lg:w-[56%] lg:max-w-[780px]"
+        />
       </div>
 
       {/* Arriba, el cliente */}
       <div className="marco pt-10 lg:pt-14">
-        <p data-resumen hidden={side === "client"} className="max-w-[60ch] pb-10 text-tinta-suave lg:pb-14">
+        <p data-resumen hidden={side === "client"} className="max-w-[60ch] pb-10 text-lg lg:pb-14">
           {t("client_sum")}
         </p>
         <div data-detalle hidden={side !== "client"} className="grid gap-x-10 gap-y-9 pb-28 lg:grid-cols-12 lg:pb-0">
           <div className="lg:col-span-5 lg:pb-28">
-            <h3 className="mb-7 text-2xl font-semibold tracking-tight lg:text-3xl">{t("client_title")}</h3>
+            <h3 className="voz mb-7">{t("client_title")}</h3>
             {steps("c")}
           </div>
           <figure className="lg:col-span-6 lg:col-start-7 lg:pb-28">
@@ -73,16 +85,16 @@ export default function GarageCase() {
               alt={t("shot_alt")}
               width={1066}
               height={960}
-              sizes="(min-width: 1024px) 480px, 100vw"
-              className="w-full max-w-[480px]"
+              sizes="(min-width: 1024px) 520px, 100vw"
+              className="w-full max-w-[520px] rounded-xl"
             />
-            <figcaption className="mt-3 text-[0.9375rem] text-tinta-suave">{t("shot_caption")}</figcaption>
+            <figcaption className="mt-3">{t("shot_caption")}</figcaption>
           </figure>
         </div>
       </div>
 
       {/* El mostrador es también el selector */}
-      <div ref={counter} className="relative z-2 bg-cobalto">
+      <div ref={counter} className="mostrador">
         <div data-banda className="marco relative py-3 lg:py-4">
           <fieldset className="flex gap-2 lg:gap-3">
             <legend className="sr-only">{t("legend")}</legend>
@@ -101,8 +113,8 @@ export default function GarageCase() {
             ))}
           </fieldset>
           <p
-            className="nota nota-viajera"
-            style={{ "--cruce": side === "client" ? "-4rem" : "4rem" } as React.CSSProperties}
+            className="nota-viajera"
+            style={{ "--cruce": side === "client" ? "-4.25rem" : "4.25rem", "--giro": side === "client" ? "-3deg" : "2deg" } as React.CSSProperties}
           >
             {side === "client" ? t("note_client") : t("note_owner")}
           </p>
@@ -112,18 +124,18 @@ export default function GarageCase() {
       {/* Abajo, el negocio */}
       <div className="sobre-tinta bg-tinta text-white">
         <div className="marco">
-          <p data-resumen hidden={side === "owner"} className="max-w-[60ch] py-10 text-arena lg:py-14">
+          <p data-resumen hidden={side === "owner"} className="max-w-[60ch] py-10 text-white lg:py-14">
             {t("owner_sum")}
           </p>
           <div data-detalle hidden={side !== "owner"} className="grid gap-x-10 gap-y-10 pb-16 pt-28 lg:grid-cols-12 lg:pb-24 lg:pt-20">
             <div className="lg:col-span-6">
-              <h3 className="mb-7 text-2xl font-semibold tracking-tight lg:text-3xl">{t("owner_title")}</h3>
+              <h3 className="voz mb-7">{t("owner_title")}</h3>
               {steps("o")}
             </div>
             <div className="lg:col-span-5 lg:col-start-8 lg:pt-14">
-              <h4 className="font-semibold text-cobalto-claro">{t("decision_t")}</h4>
+              <h4 className="font-bold text-amarillo">{t("decision_t")}</h4>
               <p className="voz mt-2">{t("decision")}</p>
-              <p className="mt-6 text-[0.9375rem] text-arena">{t("private")}</p>
+              <p className="mt-6">{t("private")}</p>
             </div>
           </div>
         </div>

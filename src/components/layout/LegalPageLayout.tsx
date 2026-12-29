@@ -22,7 +22,7 @@ export default function LegalPageLayout({
         <div className="mt-10 max-w-[65ch] space-y-8 lg:mt-14">
           {sections.map((section) => (
             <section key={section.label}>
-              <h2 className="text-xl font-semibold tracking-tight">{section.label}</h2>
+              <h2 className="text-xl font-bold tracking-tight">{section.label}</h2>
               {section.value && <p className="mt-1">{section.value}</p>}
               {section.text && <p className="mt-1">{section.text}</p>}
             </section>

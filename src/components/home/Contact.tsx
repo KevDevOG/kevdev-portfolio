@@ -54,19 +54,19 @@ export default function Contact() {
 
   const error = (field: Field) =>
     errors[field] && (
-      <p id={`${field}-error`} className="mt-2 text-[0.9375rem] font-semibold text-error">
+      <p id={`${field}-error`} className="mt-2 text-[0.9375rem] font-bold text-error">
         {errors[field]}
       </p>
     );
 
   return (
     <section id="contacto" aria-labelledby="contacto-titulo" className="bg-tinta">
-      <div className="mostrador" />
+      <div className="mostrador h-14 lg:h-20" />
       <div className="marco grid gap-x-10 gap-y-10 pb-18 lg:grid-cols-12 lg:pb-28">
         <div className="sobre-tinta pt-14 text-white lg:col-span-5 lg:pt-24">
-          <h2 id="contacto-titulo" className="titulo max-w-[11ch]">{t("title")}</h2>
-          <p className="mt-6 max-w-[42ch] text-lg">{t("text")}</p>
-          <h3 className="mt-10 font-semibold text-cobalto-claro">{t("direct")}</h3>
+          <h2 id="contacto-titulo" className="titulo max-w-[9ch]">{t("title")}</h2>
+          <p className="mt-7 max-w-[42ch] text-xl">{t("text")}</p>
+          <h3 className="mt-10 font-bold">{t("direct")}</h3>
           <ul className="mt-1">
             <li><a href={contact.whatsapp} target="_blank" rel="noopener noreferrer" className="enlace">{t("whatsapp")}</a></li>
             <li><a href={contact.phone} className="enlace">{t("call")}</a></li>
@@ -79,31 +79,31 @@ export default function Contact() {
           ref={form}
           noValidate
           onSubmit={submit}
-          className="relative z-3 space-y-6 bg-white p-5 md:p-9 lg:col-span-6 lg:col-start-7 lg:-mt-8"
+          className="relative z-5 space-y-6 rounded-xl bg-white p-5 md:p-9 lg:col-span-6 lg:col-start-7 lg:-mt-14"
         >
           <div>
-            <label htmlFor="name" className="mb-2 block font-semibold">{t("name")}</label>
+            <label htmlFor="name" className="mb-2 block font-bold">{t("name")}</label>
             <input id="name" name="name" autoComplete="name" required className="campo" {...invalid("name")} />
             {error("name")}
           </div>
           <div>
-            <label htmlFor="business" className="mb-2 block font-semibold">{t("business")}</label>
+            <label htmlFor="business" className="mb-2 block font-bold">{t("business")}</label>
             <input id="business" name="business" autoComplete="organization" aria-describedby="business-hint" className="campo" />
             <p id="business-hint" className="mt-2 text-[0.9375rem] text-tinta-suave">{t("business_hint")}</p>
           </div>
           <div>
-            <label htmlFor="message" className="mb-2 block font-semibold">{t("message")}</label>
+            <label htmlFor="message" className="mb-2 block font-bold">{t("message")}</label>
             <textarea id="message" name="message" rows={5} required className="campo" {...invalid("message")} />
             {error("message")}
           </div>
           <div>
-            <button type="submit" className="boton w-full cursor-pointer md:w-auto">{t("submit")}</button>
+            <button type="submit" className="boton w-full cursor-pointer max-[359px]:px-4 max-[359px]:whitespace-normal md:w-auto">{t("submit")}</button>
             <p className="mt-4 max-w-[52ch] text-[0.9375rem] text-tinta-suave">{t("notice")}</p>
             <div role="status">
               {url && (
-                <p className="mt-4 border-l-8 border-cobalto pl-4">
+                <p className="mt-4 border-l-8 border-amarillo pl-4">
                   {t("opened")}{" "}
-                  <a href={url} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">
+                  <a href={url} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4">
                     {t("retry")}
                   </a>
                 </p>

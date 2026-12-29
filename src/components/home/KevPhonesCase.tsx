@@ -5,35 +5,39 @@ export default function KevPhonesCase() {
   const t = useTranslations("Kev");
 
   return (
-    <section id="kevphones" aria-labelledby="kev-titulo" className="bg-arena">
-      <div className="marco grid gap-x-10 pt-18 lg:grid-cols-12 lg:pt-28">
-        <div className="lg:order-2 lg:col-span-6 lg:col-start-7 lg:pb-24">
-          <h2 id="kev-titulo" className="titulo max-w-[15ch]">{t("title")}</h2>
-          <p className="mt-6 max-w-[50ch]">{t("text")}</p>
-          <p className="mt-3 max-w-[50ch] font-semibold">{t("own")}</p>
-          <a href="https://kevphones.es/cotizar" target="_blank" rel="noopener noreferrer" className="enlace mt-2">
-            {t("visit")}
-          </a>
-          <p className="voz mt-10 max-w-[14ch] lg:mt-16">{t("voice")}</p>
-        </div>
-        <figure className="mt-10 lg:order-1 lg:col-span-5 lg:mt-0 lg:self-end">
-          <figcaption className="mb-3 text-[0.9375rem] text-tinta-suave">{t("shot_caption")}</figcaption>
-          <div className="h-[340px] w-[270px] overflow-hidden rounded-t-[4px] lg:h-[560px] lg:w-[380px]">
-            <Image
-              src="/projects/kevphones-valoracion-movil.webp"
-              alt={t("shot_alt")}
-              width={1170}
-              height={1992}
-              sizes="(min-width: 1024px) 380px, 270px"
-              className="w-full"
-            />
+    <section id="kevphones" aria-labelledby="kev-titulo" className="overflow-hidden bg-niebla">
+      <div className="marco pt-14 lg:pt-20">
+        <h2 id="kev-titulo">
+          <span className="cartel estira block text-[clamp(3.5rem,18.4vw,15.25rem)]">KevPhones</span>
+          <span className="voz mt-6 block max-w-[24ch] lg:mt-8">{t("title")}</span>
+        </h2>
+        <div className="grid gap-x-10 gap-y-10 lg:grid-cols-12">
+          <div className="mt-5 text-lg lg:col-span-6 lg:pb-20">
+            <p className="max-w-[50ch]">{t("text")}</p>
+            <p className="my-5 w-fit max-w-full -rotate-1 bg-lila px-4 py-3 font-bold leading-tight">{t("own")}</p>
+            <a href="https://kevphones.es/cotizar" target="_blank" rel="noopener noreferrer" className="enlace mt-2">
+              {t("visit")}
+            </a>
+            <h3 className="voz mt-10">{t("owner_t")}</h3>
+            <p className="mt-2 max-w-[50ch]">{t("owner")}</p>
           </div>
-        </figure>
+          <figure className="lg:col-span-5 lg:col-start-8 lg:-mt-14 lg:self-end">
+            <figcaption className="mb-3">{t("shot_caption")}</figcaption>
+            <div className="asoma h-[380px] w-[290px] overflow-hidden rounded-t-[2.5rem] border-[10px] border-b-0 border-tinta bg-black lg:h-[600px] lg:w-[420px]">
+              <Image
+                src="/projects/kevphones-valoracion-movil.webp"
+                alt={t("shot_alt")}
+                width={1170}
+                height={1992}
+                sizes="(min-width: 1024px) 420px, 290px"
+                className="w-full"
+              />
+            </div>
+          </figure>
+        </div>
       </div>
-      <div className="mostrador" />
-      <div className="marco grid gap-x-10 gap-y-2 py-10 lg:grid-cols-12 lg:py-14">
-        <h3 className="text-2xl font-semibold tracking-tight lg:col-span-5 lg:text-3xl">{t("owner_t")}</h3>
-        <p className="max-w-[55ch] text-lg lg:col-span-6 lg:col-start-7">{t("owner")}</p>
+      <div className="mostrador py-6 lg:py-8">
+        <p className="marco voz">{t("voice")}</p>
       </div>
     </section>
   );

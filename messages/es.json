@@ -12,24 +12,14 @@
     "close": "Cerrar"
   },
   "Hero": {
-    "place": "Estudio tecnológico en Gran Canaria",
     "title": "Que tu negocio te dé menos trabajo.",
-    "text": "Hago webs y herramientas a medida para negocios pequeños. Tus clientes piden cita, presupuesto o hacen un pedido, y tú recibes los datos que necesitas para atenderlos.",
+    "text": "Hago webs y herramientas a medida para negocios pequeños de Gran Canaria.",
     "cta": "Cuéntame tu caso",
-    "projects": "Ver proyectos",
-    "client_side": "Lo que ve tu cliente",
-    "note": "«Quiero grabar una hora el sábado por la tarde.»",
-    "owner_side": "Lo que recibes tú",
-    "service_l": "Servicio",
-    "service_v": "Grabación por hora",
-    "date_l": "Día y hora",
-    "date_v": "Sábado, por la tarde",
-    "contact_l": "Contacto",
-    "contact_v": "Teléfono y correo",
-    "left_l": "Te queda",
-    "left_v": "Comprobar y confirmar",
-    "caption": "Ejemplo a partir del formulario público de Garage Studios.",
-    "shot_alt": "Página de reservas de Garage Studios en un móvil: título «Tu próxima sesión» y campos de nombre y teléfono"
+    "shot_alt": "Página de reservas de Garage Studios en un móvil: título «Tu próxima sesión» y campos de nombre y teléfono",
+    "extra_v": "«Tengo un lío con los pedidos.»",
+    "extra_h": "Cuéntamelo y lo vemos",
+    "bell_tidy": "Toca el timbre y pon orden",
+    "bell_mess": "Tócalo otra vez y vuelve el lío"
   },
   "Garage": {
     "title": "Pedir una sesión, con los datos claros desde el principio.",
@@ -60,7 +50,8 @@
     "private": "La gestión interna no se muestra: es información del estudio.",
     "shot_alt": "Formulario de Garage Studios con el servicio «Grabación por hora» y una fecha elegidos",
     "shot_caption": "Formulario público de reservas, relleno con un ejemplo.",
-    "visit": "Ver garagestudios.es"
+    "visit": "Ver garagestudios.es",
+    "home_alt": "Portada de la web de Garage Studios, con un micrófono de estudio"
   },
   "Kev": {
     "title": "Saber cuánto vale un iPhone antes de quedar.",
@@ -110,7 +101,6 @@
     "title": "Hablas con quien lo construye.",
     "p1": "Soy Kevin Ochoa. Llevo KevDev Studio desde Las Palmas de Gran Canaria.",
     "p2": "También tengo un negocio propio, así que conozco los dos lados del mostrador: lo que cuesta atender bien y lo que cuesta que la herramienta encaje.",
-    "photo_alt": "Kevin Ochoa, con la costa de Gran Canaria al fondo",
     "steps_title": "Cómo empezamos",
     "s1_t": "Me cuentas qué pasa hoy",
     "s1": "Quién pide, por dónde y qué se pierde por el camino.",

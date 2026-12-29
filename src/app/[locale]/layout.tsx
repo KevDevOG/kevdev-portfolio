@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope, Newsreader } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
@@ -7,16 +7,10 @@ import { Analytics } from "@vercel/analytics/react";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  axes: ["opsz"],
+  axes: ["opsz", "wdth"],
   display: "swap",
 });
 
@@ -76,7 +70,7 @@ export default async function LocaleLayout({
   const { Nav, Garage, Contact, Footer } = await getMessages();
 
   return (
-    <html lang={locale} className={`${manrope.variable} ${newsreader.variable}`}>
+    <html lang={locale} className={bricolage.variable}>
       <body className="font-sans">
         <NextIntlClientProvider messages={{ Nav, Garage, Contact, Footer }}>
           {children}

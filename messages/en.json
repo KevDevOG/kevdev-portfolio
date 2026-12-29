@@ -12,24 +12,14 @@
     "close": "Close"
   },
   "Hero": {
-    "place": "Technology studio in Gran Canaria",
     "title": "Let your business be less work.",
-    "text": "I build websites and custom tools for small businesses. Your customers ask for an appointment, a quote or an order, and you get the details you need to serve them.",
+    "text": "I build websites and custom tools for small businesses in Gran Canaria.",
     "cta": "Tell me your case",
-    "projects": "See projects",
-    "client_side": "What your customer sees",
-    "note": "“I’d like to record for an hour on Saturday afternoon.”",
-    "owner_side": "What you receive",
-    "service_l": "Service",
-    "service_v": "Recording by the hour",
-    "date_l": "Day and time",
-    "date_v": "Saturday afternoon",
-    "contact_l": "Contact",
-    "contact_v": "Phone and email",
-    "left_l": "Left for you",
-    "left_v": "Check and confirm",
-    "caption": "Example based on the public Garage Studios form.",
-    "shot_alt": "Garage Studios booking page on a phone, in Spanish, with name and phone fields"
+    "shot_alt": "Garage Studios booking page on a phone, in Spanish, with name and phone fields",
+    "extra_v": "“My orders are a mess.”",
+    "extra_h": "Tell me and we’ll sort it out",
+    "bell_tidy": "Ring the bell to tidy up",
+    "bell_mess": "Ring again to bring back the mess"
   },
   "Garage": {
     "title": "Requesting a session, with clear details from the start.",
@@ -60,7 +50,8 @@
     "private": "Internal management is not shown: it is the studio’s information.",
     "shot_alt": "Garage Studios form, in Spanish, with the “Recording by the hour” service and a date selected",
     "shot_caption": "Public booking form, filled in with an example.",
-    "visit": "Visit garagestudios.es"
+    "visit": "Visit garagestudios.es",
+    "home_alt": "Garage Studios home page, showing a studio microphone"
   },
   "Kev": {
     "title": "Knowing what an iPhone is worth before meeting.",
@@ -110,7 +101,6 @@
     "title": "You talk to the person who builds it.",
     "p1": "I’m Kevin Ochoa. I run KevDev Studio from Las Palmas de Gran Canaria.",
     "p2": "I also have a business of my own, so I know both sides of the counter: what it takes to serve people well, and what it takes for the tool to fit.",
-    "photo_alt": "Kevin Ochoa, with the Gran Canaria coast behind",
     "steps_title": "How we start",
     "s1_t": "You tell me what happens today",
     "s1": "Who asks, through which channel and what gets lost.",
