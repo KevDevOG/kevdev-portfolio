@@ -3,7 +3,7 @@ import { Bricolage_Grotesque } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
-import { Analytics } from "@vercel/analytics/react";
+import Visits from "@/components/layout/Visits";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -75,7 +75,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={{ Nav, TryIt, Garage, Contact, Footer }}>
           {children}
         </NextIntlClientProvider>
-        <Analytics />
+        <Visits />
       </body>
     </html>
   );

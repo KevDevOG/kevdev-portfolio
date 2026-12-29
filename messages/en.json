@@ -343,7 +343,12 @@
     "otro_stamp_alt": "Tomorrow",
     "otro_reply_ok": "Got it! We’ll look into it and call you.",
     "otro_reply_alt": "We can’t get to it today. We’ll reply tomorrow.",
-    "otro_sol": "Software made for you"
+    "otro_sol": "Software made for you",
+    "guest_title": "This is how it would be at {name}.",
+    "guest_intro": "The name is already in. Try it: first you play the customer, then you reply from the other side of the counter.",
+    "share": "Share this example",
+    "shared": "Link copied. Anyone who opens it will see the trial with the name {name}:",
+    "share_manual": "Copy this link:"
   },
   "How": {
     "title": "How you and I work.",

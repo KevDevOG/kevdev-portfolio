@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { ding } from "./ding";
+import { NAME_LIMIT, exampleLink, readExample } from "./exampleLink";
 import { TradeIcon, trades, type Trade } from "./tradeIcons";
 
 /** Lo elegido viaja al formulario para no tener que escribirlo dos veces. */
@@ -10,6 +11,7 @@ export const EXAMPLE_EVENT = "kevdev:ejemplo";
 export type ExampleDetail = { business: string; message: string };
 
 type Stage = "ask" | "got" | "done";
+const never = () => () => {};
 const options = [1, 2, 3] as const;
 const stages: Stage[] = ["ask", "got", "done"];
 const paint: Record<Trade, string> = {
@@ -23,8 +25,13 @@ const paint: Record<Trade, string> = {
 
 export default function TryIt() {
   const t = useTranslations("TryIt");
-  const [trade, setTrade] = useState<Trade>("pelu");
-  const [name, setName] = useState("");
+  // Un enlace personalizado trae el negocio puesto; lo que se elija aquí manda sobre él.
+  const guest = readExample(useSyncExternalStore(never, () => window.location.search, () => ""));
+  const [chosen, setTrade] = useState<Trade | null>(null);
+  const [typed, setName] = useState<string | null>(null);
+  const trade = chosen ?? guest.trade ?? "pelu";
+  const name = typed ?? guest.name;
+  const [share, setShare] = useState<{ link: string; copied: boolean } | null>(null);
   const [picks, setPicks] = useState<{ a: number; b: number }>({ a: 1, b: 1 });
   const [stage, setStage] = useState<Stage>("ask");
   const [answer, setAnswer] = useState<"ok" | "alt">("ok");
@@ -62,6 +69,25 @@ export default function TryIt() {
     window.dispatchEvent(new CustomEvent(EXAMPLE_EVENT, { detail }));
   };
 
+  // En el móvil abre el menú de compartir; en el ordenador copia. Si no se puede, enseña el enlace.
+  const sendLink = async () => {
+    const link = exampleLink(name, trade);
+    if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
+      try {
+        await navigator.share({ url: link });
+        return;
+      } catch (error) {
+        if ((error as Error).name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(link);
+      setShare({ link, copied: true });
+    } catch {
+      setShare({ link, copied: false });
+    }
+  };
+
   const choice = (group: "a" | "b") => (
     <fieldset>
       <legend className="mb-1.5 font-bold">{t(`${trade}_q${group}`)}</legend>
@@ -85,8 +111,8 @@ export default function TryIt() {
   return (
     <section id="que-hago" aria-labelledby="que-hago-titulo" className="overflow-clip bg-niebla">
       <div className="marco pb-10 pt-16 lg:pb-12 lg:pt-24">
-        <h2 id="que-hago-titulo" className="titulo">{t("title")}</h2>
-        <p className="mt-5 max-w-[48ch] text-xl">{t("intro")}</p>
+        <h2 id="que-hago-titulo" className="titulo max-w-[16ch]">{guest.name ? t("guest_title", { name: guest.name }) : t("title")}</h2>
+        <p className="mt-5 max-w-[48ch] text-xl">{guest.name ? t("guest_intro") : t("intro")}</p>
 
         <fieldset className="mt-8 grid grid-cols-3 gap-2 lg:grid-cols-6 lg:gap-3">
           <legend className="sr-only">{t("legend")}</legend>
@@ -102,6 +128,7 @@ export default function TryIt() {
                   setPicks({ a: 1, b: 1 });
                   setStage("ask");
                   setMoved(false);
+                  setShare(null);
                 }}
                 className="sr-only"
               />
@@ -118,8 +145,11 @@ export default function TryIt() {
           <input
             id="negocio-nombre"
             value={name}
-            onChange={(event) => setName(event.target.value)}
-            maxLength={26}
+            onChange={(event) => {
+              setName(event.target.value);
+              setShare(null);
+            }}
+            maxLength={NAME_LIMIT}
             autoComplete="off"
             placeholder={t(`${trade}_default`)}
             className="campo"
@@ -237,6 +267,17 @@ export default function TryIt() {
           <a href="#contacto" onClick={want} className="boton max-[359px]:px-5 max-[359px]:text-lg">{t("want")}</a>
           {stage !== "ask" && (
             <button type="button" onClick={restart} className="enlace cursor-pointer text-lg">{t("again")}</button>
+          )}
+          {name.trim() && (
+            <button type="button" onClick={sendLink} className="enlace cursor-pointer text-lg">{t("share")}</button>
+          )}
+        </div>
+        <div role="status">
+          {share && (
+            <p className="mt-4 border-l-8 border-melocoton pl-4 text-lg">
+              {share.copied ? t("shared", { name: name.trim() }) : t("share_manual")}{" "}
+              <a href={share.link} className="break-all font-bold underline underline-offset-4">{share.link}</a>
+            </p>
           )}
         </div>
         <p className="mt-10 max-w-[60ch] text-lg">{t("also")}</p>

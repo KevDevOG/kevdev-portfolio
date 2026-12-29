@@ -40,6 +40,8 @@ trabajamos, trabajos que se pueden probar, dudas y contacto.
 - La foto de Kevin va una sola vez, en «Hola, soy Kevin», enmarcada como una copia en papel.
 - «¿Qué negocio tienes?» es una prueba: no envía nada y la web lo dice. A tu lado llega
   una nota de papel, nunca un panel de gestión inventado.
+- Enlace personalizado: `/es?para=Bar+La+Marea&tipo=bar#que-hago`. Tipos: `pelu`, `taller`,
+  `bar`, `tienda`, `clases`, `otro`. El nombre no se guarda ni pasa a las estadísticas.
 
 ## Gestos de cada sección
 Un gesto por sección, y cada uno cuenta algo de su contenido.

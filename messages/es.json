@@ -343,7 +343,12 @@
     "otro_stamp_alt": "Mañana",
     "otro_reply_ok": "¡Recibido! Lo miramos y te llamamos.",
     "otro_reply_alt": "Hoy no nos da tiempo. Te contestamos mañana.",
-    "otro_sol": "Un programa a tu medida"
+    "otro_sol": "Un programa a tu medida",
+    "guest_title": "Así sería en {name}.",
+    "guest_intro": "Ya tiene el nombre puesto. Pruébalo: primero haces de cliente y luego contestas tú, desde el otro lado del mostrador.",
+    "share": "Compartir este ejemplo",
+    "shared": "Enlace copiado. Quien lo abra verá la prueba con el nombre de {name}:",
+    "share_manual": "Copia este enlace:"
   },
   "How": {
     "title": "Así trabajamos tú y yo.",
