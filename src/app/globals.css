@@ -5,16 +5,14 @@
   --color-*: initial;
   --color-white: #ffffff;
   --color-black: #000000;
-  --color-tinta: #10151f;
-  --color-tinta-suave: #4b5362;
-  --color-cobalto: #2450f5;
-  --color-cobalto-oscuro: #173bc4;
-  --color-amarillo: #ffc928;
-  --color-amarillo-oscuro: #e0a900;
-  --color-naranja: #ff6a3d;
-  --color-lila: #c9b6ff;
-  --color-rosa: #ffb8d2;
-  --color-niebla: #eef1f8;
+  --color-tinta: #121a2e;
+  --color-tinta-suave: #4a5266;
+  --color-noche: #17233f;
+  --color-melocoton: #ffb28c;
+  --color-melocoton-oscuro: #e88f63;
+  --color-crema: #ffe0d0;
+  --color-cielo: #c7d3ee;
+  --color-niebla: #f2f4f8;
   --color-borde: #747b88;
   --color-error: #a8281e;
   --color-transparent: transparent;
@@ -50,7 +48,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-cobalto);
+    outline: 3px solid var(--color-noche);
     outline-offset: 3px;
   }
 
@@ -59,7 +57,7 @@
     outline-color: var(--color-white);
   }
 
-  .bg-amarillo :focus-visible,
+  .bg-melocoton :focus-visible,
   .mostrador :focus-visible {
     outline-color: var(--color-tinta);
   }
@@ -113,7 +111,7 @@
   }
 
   .boton:hover {
-    background: #000;
+    background: var(--color-noche);
     transform: scale(1.04);
   }
 
@@ -139,8 +137,8 @@
   .mostrador {
     position: relative;
     z-index: 4;
-    background: var(--color-amarillo);
-    border-top: 10px solid var(--color-amarillo-oscuro);
+    background: var(--color-melocoton);
+    border-top: 10px solid var(--color-melocoton-oscuro);
     color: var(--color-tinta);
   }
 
@@ -233,7 +231,7 @@
 
   .nota-dorso {
     transform: rotateY(180deg);
-    background: var(--color-amarillo);
+    background: var(--color-melocoton);
   }
 
   @media (min-width: 1024px) {
@@ -290,7 +288,107 @@
     animation: vibrar 420ms ease-out;
   }
 
-  /* Los carteles de proyecto se estiran al entrar y su captura sube al mostrador */
+  /* La onda que sale del timbre */
+  .onda {
+    position: absolute;
+    left: 1.75rem;
+    top: 50%;
+    width: 240vmax;
+    aspect-ratio: 1;
+    margin: -120vmax 0 0 -120vmax;
+    border-radius: 50%;
+    border: 5vmax solid var(--color-melocoton);
+    pointer-events: none;
+    animation: onda 1500ms cubic-bezier(0.2, 0.6, 0.5, 1) both;
+  }
+
+  @media (min-width: 1024px) {
+    .onda {
+      left: 2.6rem;
+    }
+  }
+
+  /* Lo que se anima una vez, cuando se ve */
+  .sello {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    background: var(--color-melocoton);
+    line-height: 1.2;
+    transform: rotate(-2deg);
+  }
+
+  tr:nth-child(even) .sello {
+    transform: rotate(1.5deg);
+  }
+
+  [data-anima] [data-vivo]:not([data-visto]) :is(.sello, .cae) {
+    opacity: 0;
+  }
+
+  [data-anima] [data-visto] .sello {
+    animation: sellar 420ms 180ms both;
+  }
+
+  [data-anima] [data-visto] .voz {
+    animation: golpe 260ms 330ms ease-out;
+  }
+
+  [data-anima] [data-visto] .cae {
+    transform-origin: 50% 100%;
+    animation: caer 760ms calc(var(--i) * 140ms) both;
+  }
+
+  /* El menú del móvil sale como un mostrador */
+  .menu:not([hidden]) {
+    border-top: 10px solid var(--color-melocoton-oscuro);
+    animation: desplegar 320ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+
+  .menu:not([hidden]) li {
+    transform-origin: 0 100%;
+    animation: colocar 420ms calc(60ms + var(--i) * 55ms) cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  }
+
+  /* Captura doblada en tres */
+  .plegado {
+    perspective: 1600px;
+  }
+
+  .pliego {
+    position: relative;
+    display: block;
+    height: calc(100% / 3);
+    transform-style: preserve-3d;
+    transform-origin: 50% 0;
+  }
+
+  .pliego .pliego {
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 100%;
+  }
+
+  .pliego-cara {
+    position: relative;
+    display: block;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .pliego-cara::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-tinta);
+    opacity: 0;
+  }
+
+  .pliego-cara img {
+    display: block;
+  }
+
+  /* Ojo: un antepasado con overflow hidden cuenta como scroll propio y para estas animaciones. Usar clip. */
+  /* Movimiento ligado al scroll: solo donde el navegador lo hace sin JavaScript */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
       .estira {
@@ -303,6 +401,65 @@
         animation: asomar ease-out both;
         animation-timeline: view();
         animation-range: entry 0% entry 90%;
+      }
+
+      /* Garage: las letras suben y bajan como un medidor de sonido */
+      .nivel {
+        view-timeline: --nivel block;
+      }
+
+      .nivel [data-letra] {
+        transform-origin: 50% 82%;
+        animation: nivel linear both;
+        animation-timeline: --nivel;
+        animation-range: entry calc(var(--i) * 4%) cover calc(44% + var(--i) * 1.8%);
+      }
+
+      .nivel [data-letra]:nth-child(3n + 2) {
+        animation-name: nivel-bajo;
+      }
+
+      /* KevPhones: el móvil se gira para mirarlo por los lados */
+      .inspecciona {
+        transform-origin: 50% 80%;
+        animation: inspeccionar linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 52%;
+      }
+
+      .plegado {
+        view-timeline: --plegado block;
+      }
+
+      .pliego[data-pliego="1"] {
+        animation: abrir-atras linear both;
+      }
+
+      .pliego[data-pliego="2"] {
+        animation: abrir-delante linear both;
+      }
+
+      .pliego .pliego > .pliego-cara::after {
+        animation: aclarar linear both;
+      }
+
+      .pliego[data-pliego],
+      .pliego .pliego > .pliego-cara::after {
+        animation-timeline: --plegado;
+        animation-range: entry 25% cover 50%;
+      }
+
+      .despliega {
+        animation: desenrollar linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 32%;
+      }
+
+      /* La sección entra cortada en diagonal y se endereza */
+      .sube {
+        animation: enderezar linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 45%;
       }
     }
   }
@@ -347,7 +504,7 @@
     max-width: 15rem;
     min-height: 4.75rem;
     padding: 0.75rem 1.25rem;
-    background: var(--color-naranja);
+    background: var(--color-cielo);
     color: var(--color-tinta);
     font-weight: 700;
     font-size: 1.25rem;
@@ -362,6 +519,41 @@
     .nota-viajera {
       max-width: none;
     }
+  }
+
+  /* La nota del mensaje y su despegue */
+  .billete {
+    position: relative;
+    z-index: 6;
+    width: fit-content;
+    min-width: min(18rem, 100%);
+    max-width: 100%;
+    filter: drop-shadow(0 8px 12px rgb(0 0 0 / 0.2));
+    transform: rotate(-1.2deg);
+  }
+
+  .billete-papel {
+    max-height: 12rem;
+    overflow-y: auto;
+    padding: 1rem 1.25rem;
+    background: var(--color-melocoton);
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    clip-path: polygon(0 0, 50% 0, 100% 0, 100% 50%, 100% 100%, 50% 100%, 0 100%, 0 50%);
+  }
+
+  .pista[data-vuela] .billete {
+    pointer-events: none;
+    animation: volar 2000ms both;
+  }
+
+  .pista[data-vuela] .billete-papel {
+    animation: plegar 2000ms both;
+  }
+
+  .pista[data-vuela] .billete-texto {
+    animation: borrar 2000ms both;
   }
 
   .campo {
@@ -394,6 +586,254 @@
   }
   70% {
     transform: rotate(-2deg);
+  }
+}
+
+/* Al cambiar de página o de idioma, el mostrador sube y barre la pantalla */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+header {
+  view-transition-name: cabecera;
+}
+
+::view-transition {
+  background: var(--color-melocoton);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  animation: barrer-fuera 380ms cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: barrer-dentro 440ms 200ms cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+
+@keyframes barrer-fuera {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+@keyframes barrer-dentro {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes onda {
+  from {
+    transform: scale(0);
+    opacity: 0.55;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes sellar {
+  0% {
+    opacity: 0;
+    transform: scale(2.1) rotate(-12deg);
+    animation-timing-function: cubic-bezier(0.7, 0, 0.9, 0.5);
+  }
+  38% {
+    opacity: 1;
+    transform: scale(0.92) rotate(-1deg);
+  }
+  62% {
+    transform: scale(1.04) rotate(-3deg);
+  }
+}
+
+@keyframes golpe {
+  35% {
+    transform: translateX(-6px) rotate(-0.5deg);
+  }
+}
+
+@keyframes caer {
+  0% {
+    opacity: 0;
+    transform: translateY(-1.1em) rotate(-14deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6);
+  }
+  42% {
+    opacity: 1;
+    transform: translateY(0) scaleY(0.74) scaleX(1.12);
+    animation-timing-function: ease-out;
+  }
+  64% {
+    transform: translateY(-0.16em) scaleY(1.08) rotate(3deg);
+    animation-timing-function: ease-in;
+  }
+  84% {
+    transform: scaleY(0.95);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes desplegar {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes colocar {
+  from {
+    opacity: 0;
+    transform: translateY(-1.5rem) rotate(-7deg);
+  }
+}
+
+@keyframes nivel {
+  0% {
+    transform: scaleY(0.3);
+  }
+  30% {
+    transform: scaleY(1.22);
+  }
+  52% {
+    transform: scaleY(0.62);
+  }
+  76% {
+    transform: scaleY(1.12);
+  }
+}
+
+@keyframes nivel-bajo {
+  0% {
+    transform: scaleY(0.75);
+  }
+  26% {
+    transform: scaleY(0.4);
+  }
+  56% {
+    transform: scaleY(1.2);
+  }
+  80% {
+    transform: scaleY(0.8);
+  }
+}
+
+@keyframes inspeccionar {
+  0% {
+    transform: perspective(1100px) translateY(35%) rotateY(-58deg) rotateX(16deg);
+  }
+  55% {
+    transform: perspective(1100px) translateY(6%) rotateY(26deg) rotateX(4deg);
+  }
+  100% {
+    transform: perspective(1100px);
+  }
+}
+
+@keyframes abrir-atras {
+  from {
+    transform: rotateX(-86deg);
+  }
+}
+
+@keyframes abrir-delante {
+  from {
+    transform: rotateX(165deg);
+  }
+}
+
+@keyframes aclarar {
+  from {
+    opacity: 0.6;
+  }
+}
+
+@keyframes desenrollar {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes enderezar {
+  from {
+    clip-path: polygon(0 28vh, 100% 0, 100% 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+/* Rectángulo → avión de papel → vuelta a empezar con la nota */
+@keyframes plegar {
+  0% {
+    clip-path: polygon(0 0, 50% 0, 100% 0, 100% 50%, 100% 100%, 50% 100%, 0 100%, 0 50%);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  17%,
+  74% {
+    clip-path: polygon(8% 14%, 50% 32%, 92% 50%, 92% 50%, 50% 68%, 8% 86%, 22% 56%, 22% 44%);
+  }
+  75%,
+  100% {
+    clip-path: polygon(0 0, 50% 0, 100% 0, 100% 50%, 100% 100%, 50% 100%, 0 100%, 0 50%);
+  }
+}
+
+@keyframes borrar {
+  8%,
+  74% {
+    opacity: 0;
+  }
+  76% {
+    opacity: 1;
+  }
+}
+
+@keyframes volar {
+  0% {
+    transform: rotate(-1.2deg);
+  }
+  17% {
+    transform: rotate(4deg) scale(0.62);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 0.6);
+  }
+  24% {
+    transform: translate(-1.5rem, 0.75rem) rotate(-24deg) scale(0.6);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.7);
+  }
+  47%,
+  74% {
+    opacity: 1;
+    transform: translate(70vw, -110vh) rotate(-52deg) scale(0.4);
+  }
+  75% {
+    opacity: 0;
+    transform: translateY(-3rem) rotate(5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-1.2deg);
   }
 }
 

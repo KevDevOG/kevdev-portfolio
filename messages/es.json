@@ -137,6 +137,7 @@
     "business_hint": "Por ejemplo: peluquería, taller, tienda.",
     "message": "¿Qué te gustaría resolver?",
     "submit": "Continuar en WhatsApp",
+    "preview": "Así me llegará tu mensaje",
     "notice": "Se abrirá WhatsApp con tu mensaje escrito. Podrás revisarlo antes de enviarlo. Esta web no guarda lo que escribes.",
     "err_name": "Escribe tu nombre para saber con quién hablo.",
     "err_message": "Cuéntame en una frase qué te gustaría resolver.",

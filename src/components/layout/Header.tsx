@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/routing";
+import Logo from "./Logo";
+import PageLink from "./PageLink";
 
 const sections = [
   { hash: "proyectos", label: "projects" },
@@ -19,7 +19,7 @@ export default function Header() {
 
   return (
     <header
-      className="sobre-color sticky top-0 z-20 bg-cobalto text-white"
+      className="sobre-color sticky top-0 z-20 bg-noche text-white"
       onKeyDown={(event) => event.key === "Escape" && close()}
     >
       <a
@@ -29,36 +29,34 @@ export default function Header() {
         {t("skip")}
       </a>
       <div className="marco flex min-h-16 items-center justify-between gap-3 lg:min-h-18">
-        <Link href="/" aria-label={t("home")} className="flex min-h-11 items-center gap-2">
-          <span className="flex h-9 w-12 items-center justify-center rounded-md bg-white">
-            <Image src="/brand/kevdev-mark.png" alt="" width={36} height={22} />
-          </span>
+        <PageLink href="/" aria-label={t("home")} className="flex min-h-11 items-center gap-2.5">
+          <Logo className="h-7 w-auto lg:h-7.5" />
           <span className="whitespace-nowrap font-extrabold tracking-tight lg:text-lg">KevDev Studio</span>
-        </Link>
+        </PageLink>
 
         <nav aria-label={t("main")} className="hidden items-center gap-7 lg:flex">
           {sections.slice(0, 3).map(({ hash, label }) => (
-            <Link
+            <PageLink
               key={hash}
               href={{ pathname: "/", hash }}
               className="flex min-h-11 items-center font-semibold underline-offset-8 hover:underline"
             >
               {t(label)}
-            </Link>
+            </PageLink>
           ))}
-          <Link href={{ pathname: "/", hash: "contacto" }} className="boton ml-2 min-h-11! bg-amarillo! px-5! py-2! text-base! text-tinta!">
+          <PageLink href={{ pathname: "/", hash: "contacto" }} className="boton ml-2 min-h-11! bg-melocoton! px-5! py-2! text-base! text-tinta!">
             {t("cta")}
-          </Link>
+          </PageLink>
         </nav>
 
         <div className="flex items-center gap-3 lg:hidden">
-          <Link
+          <PageLink
             href={{ pathname: "/", hash: "contacto" }}
             onClick={close}
             className="enlace max-[379px]:hidden"
           >
             {t("contact")}
-          </Link>
+          </PageLink>
           <button
             type="button"
             aria-expanded={open}
@@ -71,17 +69,17 @@ export default function Header() {
         </div>
       </div>
 
-      <nav id="menu" aria-label={t("main")} hidden={!open} className="lg:hidden">
+      <nav id="menu" aria-label={t("main")} hidden={!open} className="menu bg-melocoton text-tinta lg:hidden">
         <ul className="marco py-3">
-          {sections.map(({ hash, label }) => (
-            <li key={hash}>
-              <Link
+          {sections.map(({ hash, label }, index) => (
+            <li key={hash} style={{ "--i": index } as React.CSSProperties}>
+              <PageLink
                 href={{ pathname: "/", hash }}
                 onClick={close}
                 className="flex min-h-14 items-center text-3xl font-extrabold tracking-tight"
               >
                 {t(label)}
-              </Link>
+              </PageLink>
             </li>
           ))}
         </ul>

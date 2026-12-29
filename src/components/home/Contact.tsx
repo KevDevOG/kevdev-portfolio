@@ -1,21 +1,37 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { contact } from "@/lib/contact";
 
 type Field = "name" | "message";
+
+// Lo justo para ver despegar el avión. Más de un segundo y Safari bloquearía la pestaña nueva.
+const TAKEOFF = 900;
 
 export default function Contact() {
   const t = useTranslations("Contact");
   const form = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [url, setUrl] = useState<string | null>(null);
+  const [draft, setDraft] = useState({ name: "", business: "", message: "" });
+  const [flying, setFlying] = useState(false);
+  const timers = useRef<number[]>([]);
+
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+  const compose = (name: string, business: string, message: string) =>
+    [
+      t("wa_intro", { name }),
+      business && t("wa_business", { business }),
+      message && t("wa_need", { message }),
+    ].filter(Boolean) as string[];
 
   const clear = (field: Field) => setErrors((current) => ({ ...current, [field]: undefined }));
 
   const submit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (flying) return;
     const data = new FormData(event.currentTarget);
     const value = (key: string) => String(data.get(key) ?? "").trim();
     const name = value("name");
@@ -34,16 +50,18 @@ export default function Contact() {
       return;
     }
 
-    const text = [
-      t("wa_intro", { name }),
-      business && t("wa_business", { business }),
-      t("wa_need", { message }),
-    ]
-      .filter(Boolean)
-      .join("\n");
+    const text = compose(name, business, message).join("\n");
     const target = `${contact.whatsapp}?text=${encodeURIComponent(text)}`;
-    setUrl(target);
-    window.open(target, "_blank", "noopener,noreferrer");
+    const open = () => {
+      setUrl(target);
+      window.open(target, "_blank", "noopener,noreferrer");
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      open();
+      return;
+    }
+    setFlying(true);
+    timers.current = [window.setTimeout(open, TAKEOFF), window.setTimeout(() => setFlying(false), 2000)];
   };
 
   const invalid = (field: Field) => ({
@@ -61,7 +79,7 @@ export default function Contact() {
 
   return (
     <section id="contacto" aria-labelledby="contacto-titulo" className="bg-tinta">
-      <div className="mostrador h-14 lg:h-20" />
+      <div className="mostrador despliega h-14 lg:h-20" />
       <div className="marco grid gap-x-10 gap-y-10 pb-18 lg:grid-cols-12 lg:pb-28">
         <div className="sobre-tinta pt-14 text-white lg:col-span-5 lg:pt-24">
           <h2 id="contacto-titulo" className="titulo max-w-[9ch]">{t("title")}</h2>
@@ -79,6 +97,11 @@ export default function Contact() {
           ref={form}
           noValidate
           onSubmit={submit}
+          onInput={(event) => {
+            const data = new FormData(event.currentTarget);
+            const value = (key: string) => String(data.get(key) ?? "").trim();
+            setDraft({ name: value("name"), business: value("business"), message: value("message") });
+          }}
           className="relative z-5 space-y-6 rounded-xl bg-white p-5 md:p-9 lg:col-span-6 lg:col-start-7 lg:-mt-14"
         >
           <div>
@@ -96,12 +119,25 @@ export default function Contact() {
             <textarea id="message" name="message" rows={5} required className="campo" {...invalid("message")} />
             {error("message")}
           </div>
+          {/* La nota muestra el mensaje tal como saldrá. Al enviarlo se pliega y despega. */}
+          <div className="pista" data-vuela={flying || undefined}>
+            <p className="mb-2 font-bold">{t("preview")}</p>
+            <div className="billete">
+              <div className="billete-papel">
+                <p className="billete-texto">
+                  {compose(draft.name || "…", draft.business, draft.message).map((line, index) => (
+                    <span key={index} className="block">{line}</span>
+                  ))}
+                </p>
+              </div>
+            </div>
+          </div>
           <div>
             <button type="submit" className="boton w-full cursor-pointer max-[359px]:px-4 max-[359px]:whitespace-normal md:w-auto">{t("submit")}</button>
             <p className="mt-4 max-w-[52ch] text-[0.9375rem] text-tinta-suave">{t("notice")}</p>
             <div role="status">
               {url && (
-                <p className="mt-4 border-l-8 border-amarillo pl-4">
+                <p className="mt-4 border-l-8 border-melocoton pl-4">
                   {t("opened")}{" "}
                   <a href={url} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4">
                     {t("retry")}

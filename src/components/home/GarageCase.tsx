@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import Letters from "./Letters";
 
 type Side = "client" | "owner";
 
@@ -41,7 +42,7 @@ export default function GarageCase() {
   );
 
   return (
-    <section id="garage-studios" aria-labelledby="garage-titulo" className="overflow-hidden bg-white">
+    <section id="garage-studios" aria-labelledby="garage-titulo" className="overflow-clip bg-white">
       <noscript>
         {/* La capa `theme` va antes que `base`: su !important gana al [hidden] de Tailwind */}
         <style>{`@layer theme{#garage-studios [data-detalle]{display:grid!important}#garage-studios [data-resumen],#garage-studios fieldset{display:none!important}#garage-studios [data-banda]{min-height:4.5rem}}`}</style>
@@ -49,7 +50,7 @@ export default function GarageCase() {
 
       <div className="marco pt-14 lg:pt-20">
         <h2 id="garage-titulo">
-          <span className="cartel estira block text-[clamp(5rem,24vw,17rem)]">Garage Studios</span>
+          <span className="cartel nivel block text-[clamp(5rem,24vw,17rem)]"><Letters text="Garage Studios" /></span>
           <span className="voz mt-6 block max-w-[24ch] lg:mt-8">{t("title")}</span>
         </h2>
         <div className="mt-5 max-w-[56ch] text-lg lg:max-w-[27rem]">
@@ -133,7 +134,7 @@ export default function GarageCase() {
               {steps("o")}
             </div>
             <div className="lg:col-span-5 lg:col-start-8 lg:pt-14">
-              <h4 className="font-bold text-amarillo">{t("decision_t")}</h4>
+              <h4 className="font-bold text-melocoton">{t("decision_t")}</h4>
               <p className="voz mt-2">{t("decision")}</p>
               <p className="mt-6">{t("private")}</p>
             </div>

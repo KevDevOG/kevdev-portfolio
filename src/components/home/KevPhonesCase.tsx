@@ -5,7 +5,7 @@ export default function KevPhonesCase() {
   const t = useTranslations("Kev");
 
   return (
-    <section id="kevphones" aria-labelledby="kev-titulo" className="overflow-hidden bg-niebla">
+    <section id="kevphones" aria-labelledby="kev-titulo" className="overflow-clip bg-niebla">
       <div className="marco pt-14 lg:pt-20">
         <h2 id="kev-titulo">
           <span className="cartel estira block text-[clamp(3.5rem,18.4vw,15.25rem)]">KevPhones</span>
@@ -14,7 +14,7 @@ export default function KevPhonesCase() {
         <div className="grid gap-x-10 gap-y-10 lg:grid-cols-12">
           <div className="mt-5 text-lg lg:col-span-6 lg:pb-20">
             <p className="max-w-[50ch]">{t("text")}</p>
-            <p className="my-5 w-fit max-w-full -rotate-1 bg-lila px-4 py-3 font-bold leading-tight">{t("own")}</p>
+            <p className="my-5 w-fit max-w-full -rotate-1 bg-cielo px-4 py-3 font-bold leading-tight">{t("own")}</p>
             <a href="https://kevphones.es/cotizar" target="_blank" rel="noopener noreferrer" className="enlace mt-2">
               {t("visit")}
             </a>
@@ -23,7 +23,7 @@ export default function KevPhonesCase() {
           </div>
           <figure className="lg:col-span-5 lg:col-start-8 lg:-mt-14 lg:self-end">
             <figcaption className="mb-3">{t("shot_caption")}</figcaption>
-            <div className="asoma h-[380px] w-[290px] overflow-hidden rounded-t-[2.5rem] border-[10px] border-b-0 border-tinta bg-black lg:h-[600px] lg:w-[420px]">
+            <div className="inspecciona h-[380px] w-[290px] overflow-hidden rounded-t-[2.5rem] border-[10px] border-b-0 border-tinta bg-black lg:h-[600px] lg:w-[420px]">
               <Image
                 src="/projects/kevphones-valoracion-movil.webp"
                 alt={t("shot_alt")}
@@ -36,7 +36,7 @@ export default function KevPhonesCase() {
           </figure>
         </div>
       </div>
-      <div className="mostrador py-6 lg:py-8">
+      <div className="mostrador despliega py-6 lg:py-8">
         <p className="marco voz">{t("voice")}</p>
       </div>
     </section>

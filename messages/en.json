@@ -137,6 +137,7 @@
     "business_hint": "For example: hair salon, garage, shop.",
     "message": "What would you like to solve?",
     "submit": "Continue on WhatsApp",
+    "preview": "This is the message I will get",
     "notice": "WhatsApp will open with your message written. You can check it before sending. This site does not store what you type.",
     "err_name": "Write your name so I know who I’m talking to.",
     "err_message": "Tell me in one sentence what you would like to solve.",

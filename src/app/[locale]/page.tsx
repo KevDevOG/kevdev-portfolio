@@ -9,6 +9,7 @@ import MoreWork from "@/components/home/MoreWork";
 import Studio from "@/components/home/Studio";
 import Questions from "@/components/home/Questions";
 import Contact from "@/components/home/Contact";
+import Alive from "@/components/home/Alive";
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -30,6 +31,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <Contact />
       </main>
       <Footer />
+      <Alive />
     </>
   );
 }

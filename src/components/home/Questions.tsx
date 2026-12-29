@@ -12,7 +12,7 @@ export default function Questions() {
             <details key={n} className="group border-b-2 border-tinta">
               <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 text-xl font-bold leading-snug [&::-webkit-details-marker]:hidden">
                 {t(`q${n}`)}
-                <span aria-hidden="true" className="text-3xl font-normal leading-none text-cobalto group-open:rotate-45">+</span>
+                <span aria-hidden="true" className="text-3xl font-normal leading-none text-noche group-open:rotate-45">+</span>
               </summary>
               <p className="max-w-[62ch] pb-6 text-lg">{t(`a${n}`)}</p>
             </details>

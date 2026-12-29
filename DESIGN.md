@@ -12,7 +12,7 @@ Fuente de verdad del diseño. Los tokens viven en `src/app/globals.css`.
 ## Concepto
 Un cartel de barrio con un mostrador que funciona. Los pedidos llegan en
 desorden, tocas el timbre y cada uno encuentra su sitio.
-- Visual: cartel, mostrador amarillo, timbre, notas de papel.
+- Visual: cartel, mostrador melocotón, timbre, notas de papel.
 - Verbal: pedir, atender, encargo, hueco, confirmar.
 
 ## Animación firma: las notas y el timbre
@@ -27,25 +27,47 @@ desorden, tocas el timbre y cada uno encuentra su sitio.
 - Con movimiento reducido o sin JavaScript aparecen ya ordenadas.
 - El contenido se repite en «Soluciones»: nadie necesita jugar para entenderlo.
 
-## Otros movimientos
-- Los nombres de proyecto se ensanchan y las capturas suben al hacer scroll
-  (solo en navegadores con `animation-timeline`; en el resto, quietos).
-- La nota de Garage cruza el mostrador al cambiar de lado.
+- La onda (`wave.ts`): al tocar el timbre sale un anillo y cada letra del titular
+  salta cuando le llega. Una nota que cae con fuerza provoca una onda pequeña.
+
+## Gestos de cada sección
+Un gesto por sección, y cada uno cuenta algo de su contenido.
+
+| Dónde | Qué pasa | Cómo |
+|---|---|---|
+| Garage Studios | Las letras se mueven como un medidor de sonido | scroll, `.nivel` |
+| KevPhones | El móvil gira como al revisarlo para valorarlo | scroll, `.inspecciona` |
+| Luz y Lila (papelería) | La captura se despliega como un papel | scroll, `FoldedShot` |
+| Soluciones | Cada solución cae como un sello | una vez, `Alive` + `.sello` |
+| El estudio | Entra en diagonal y se endereza; los pasos caen | scroll y una vez |
+| Contacto | El mensaje se escribe en una nota, se pliega y vuela | al enviar |
+| Menú del móvil | Sale como un mostrador | al abrir |
+| Cambio de página o idioma | El mostrador sube y barre la pantalla | `@view-transition`, `PageLink` |
+
+- Solo `transform`, `opacity` y `clip-path` (más `font-stretch` en dos titulares).
+- El scroll nunca se secuestra. Sin `animation-timeline` todo se ve quieto y completo.
+- Con movimiento reducido o sin JavaScript no se oculta nada.
+- Las secciones con gestos de scroll usan `overflow-clip`, nunca `overflow-hidden`.
 
 ## Color
-Base: azul, amarillo, tinta y blanco. Los demás colores solo aparecen en
-piezas pequeñas de papel, nunca como fondo de sección.
+Elegido frente a doce estudios de Gran Canaria (diciembre de 2026): ninguno
+combina azul noche y melocotón. Evitar azul eléctrico, turquesa y amarillo con
+negro, que ya usa la competencia.
 
 | Token | Valor | Función |
 |---|---|---|
-| `cobalto` | #2450F5 | Portada y «El estudio». Texto blanco |
-| `amarillo` | #FFC928 | Solo el mostrador y la acción de la cabecera |
-| `amarillo-oscuro` | #E0A900 | Canto del mostrador |
-| `tinta` | #10151F | Texto, botones, lado del negocio y contacto |
-| `white` / `niebla` | #FFFFFF / #EEF1F8 | Fondos de proyectos y lectura |
-| `naranja` | #FF6A3D | Timbre y nota de Garage. Texto tinta |
-| `lila`, `rosa` | #C9B6FF, #FFB8D2 | Notas de papel |
+| `noche` | #17233F | Cabecera, portada y «El estudio». Texto blanco |
+| `melocoton` | #FFB28C | Mostrador, soluciones, sellos y acción de la cabecera |
+| `melocoton-oscuro` | #E88F63 | Canto del mostrador |
+| `tinta` | #121A2E | Texto, botones, lado del negocio y contacto |
+| `white` / `niebla` | #FFFFFF / #F2F4F8 | Fondos de proyectos y lectura |
+| `crema`, `cielo` | #FFE0D0, #C7D3EE | Notas de papel |
 | `error` | #A8281E | Error, siempre con texto |
+
+## Logotipo
+- KD en una pieza: el brazo de la K es también la D. Componente `Logo.tsx`.
+- Un solo color: noche, blanco o melocotón. Sin degradados ni recuadro.
+- Vectores en `public/brand/`.
 
 ## Tipografía
 - Una familia: Bricolage Grotesque (ejes de peso, ancho y tamaño óptico).
@@ -56,7 +78,6 @@ piezas pequeñas de papel, nunca como fondo de sección.
 - Bloques de color a sangre, sin degradados.
 - Notas con esquina recta; botones en píldora; capturas con radio de 12 px.
 - Sombra solo en lo que está físicamente encima de algo: las notas.
-- El logotipo va siempre sobre blanco.
 
 ## Siempre
 - Capturas reales. KevPhones, como proyecto propio.
@@ -64,9 +85,8 @@ piezas pequeñas de papel, nunca como fondo de sección.
 
 ## Nunca
 - Paneles inventados, cifras sin fuente, testimonios o fotos de stock.
-- Una segunda animación que compita con el timbre.
+- Animaciones genéricas que no cuenten nada de su sección.
 
 ## Pendiente
 - Permiso de Garage, Luz y Lila y CFC para nombre y capturas.
-- Logotipo vectorial y versión de un color.
 - Precio orientativo, plazo de respuesta y dominio definitivo.

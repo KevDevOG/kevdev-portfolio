@@ -1,7 +1,8 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { Link, usePathname } from "@/i18n/routing";
+import { usePathname } from "@/i18n/routing";
+import PageLink from "./PageLink";
 
 const social = [
   { name: "Instagram", href: "https://www.instagram.com/iamkevdev" },
@@ -23,15 +24,15 @@ export default function Footer() {
       <div className="marco grid gap-x-10 gap-y-6 py-10 md:grid-cols-[1.4fr_1fr_1fr] lg:py-14">
         <div>
           <p className="max-w-[34ch]">{t("line")}</p>
-          <Link href={pathname} locale={other} lang={other} className={`${link} mt-3`}>
+          <PageLink href={pathname} locale={other} lang={other} className={`${link} mt-3`}>
             {t("language")}
-          </Link>
+          </PageLink>
         </div>
         <nav aria-label={t("legal")}>
           <ul>
-            <li><Link href="/aviso-legal" className={link}>{t("legal_notice")}</Link></li>
-            <li><Link href="/privacidad" className={link}>{t("privacy")}</Link></li>
-            <li><Link href="/cookies" className={link}>{t("cookies")}</Link></li>
+            <li><PageLink href="/aviso-legal" className={link}>{t("legal_notice")}</PageLink></li>
+            <li><PageLink href="/privacidad" className={link}>{t("privacy")}</PageLink></li>
+            <li><PageLink href="/cookies" className={link}>{t("cookies")}</PageLink></li>
           </ul>
         </nav>
         <nav aria-label={t("social")}>

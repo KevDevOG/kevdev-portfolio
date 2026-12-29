@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Body, Constraint, Engine } from "matter-js";
+import type { Body, Constraint, Engine, IEventCollision } from "matter-js";
+import { wave } from "./wave";
 
 export interface Note {
   ask: string;
@@ -21,13 +22,17 @@ interface Stage {
   destroy: () => void;
 }
 
-const paper = ["bg-white", "bg-rosa", "bg-lila", "bg-lila", "bg-white", "bg-rosa"];
+const paper = ["bg-white", "bg-crema", "bg-cielo", "bg-cielo", "bg-white", "bg-crema"];
 const GAP = 10;
 const STEP = 1000 / 60;
 
 /** Los pedidos caen y se amontonan (`scatter`) o se colocan en cuadrícula (`tidy`). */
-function createStage(M: typeof import("matter-js"), area: HTMLElement): Stage {
-  const { Bodies, Body, Composite, Constraint, Engine, Sleeping } = M;
+function createStage(
+  M: typeof import("matter-js"),
+  area: HTMLElement,
+  onLand: (x: number, y: number, force: number) => void,
+): Stage {
+  const { Bodies, Body, Composite, Constraint, Engine, Events, Sleeping } = M;
   const elements = [...area.querySelectorAll<HTMLElement>("[data-nota]")];
   const engine: Engine = Engine.create({ enableSleeping: true, gravity: { x: 0, y: 1.5 } });
   let items: Item[] = [];
@@ -38,6 +43,17 @@ function createStage(M: typeof import("matter-js"), area: HTMLElement): Stage {
   let loose = false;
   let width = 0;
   let grip: Constraint | null = null;
+
+  // Cada nota que cae con fuerza hace vibrar el titular.
+  Events.on(engine, "collisionStart", ({ pairs }: IEventCollision<Engine>) => {
+    if (!loose || !visible) return;
+    const hit = pairs
+      .map(({ bodyA, bodyB }) => ({ body: bodyA.isStatic ? bodyB : bodyA, speed: Math.abs(bodyA.velocity.y - bodyB.velocity.y) }))
+      .sort((a, b) => b.speed - a.speed)[0];
+    if (!hit || hit.speed < 7) return;
+    const box = area.getBoundingClientRect();
+    onLand(box.left + hit.body.position.x, box.top + hit.body.position.y, Math.min(hit.speed / 45, 0.5));
+  });
 
   const paint = ({ el, body, w, h }: Item) => {
     el.style.transform = `translate(${body.position.x - w / 2}px, ${body.position.y - h / 2}px) rotate(${body.angle}rad)`;
@@ -256,6 +272,7 @@ export default function CounterNotes({
   messLabel,
   tidyShort,
   messShort,
+  titleId,
   footer,
 }: {
   notes: Note[];
@@ -263,6 +280,8 @@ export default function CounterNotes({
   messLabel: string;
   tidyShort: string;
   messShort: string;
+  /** El titular que recibe la onda */
+  titleId: string;
   footer: React.ReactNode;
 }) {
   const area = useRef<HTMLUListElement>(null);
@@ -277,7 +296,9 @@ export default function CounterNotes({
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     Promise.all([import("matter-js"), document.fonts.ready]).then(([module]) => {
       if (cancelled || !area.current) return;
-      stage.current = createStage(module.default ?? module, area.current);
+      stage.current = createStage(module.default ?? module, area.current, (x, y, force) =>
+        wave(document.getElementById(titleId), x, y, force),
+      );
       if (reduced) {
         stage.current.tidy();
         setTidy(true);
@@ -291,9 +312,11 @@ export default function CounterNotes({
       stage.current?.destroy();
       stage.current = null;
     };
-  }, []);
+  }, [titleId]);
 
-  const ring = () => {
+  const ring = (event: React.MouseEvent<HTMLButtonElement>) => {
+    const bell = event.currentTarget.getBoundingClientRect();
+    wave(document.getElementById(titleId), bell.left + 40, bell.top, 1);
     audio.current ??= new AudioContext();
     ding(audio.current);
     setRings((count) => count + 1);
@@ -325,17 +348,18 @@ export default function CounterNotes({
             type="button"
             onClick={ring}
             disabled={!ready}
-            className="timbre group order-2 ml-auto flex min-h-14 cursor-pointer items-center gap-2 text-left max-[359px]:gap-1.5 font-bold leading-tight lg:order-3 lg:text-xl"
+            className="timbre group relative order-2 ml-auto flex shrink-0 min-h-14 cursor-pointer items-center gap-2 text-left max-[359px]:gap-1.5 font-bold leading-tight lg:order-3 lg:text-xl"
           >
+            {rings > 0 && <span key={`onda-${rings}`} aria-hidden="true" className="onda" />}
             <svg key={rings} data-suena={rings > 0} viewBox="0 0 96 72" aria-hidden="true" className="w-14 shrink-0 max-[359px]:w-9 lg:w-21">
               <g className="timbre-pulsador">
-                <rect x="43" y="4" width="10" height="18" fill="#10151f" />
-                <rect x="36" y="2" width="24" height="9" rx="4.5" fill="#10151f" />
+                <rect x="43" y="4" width="10" height="18" fill="#121a2e" />
+                <rect x="36" y="2" width="24" height="9" rx="4.5" fill="#121a2e" />
               </g>
-              <path className="timbre-campana" d="M10 56a38 38 0 0 1 76 0Z" fill="#ff6a3d" stroke="#10151f" strokeWidth="5" strokeLinejoin="round" />
-              <rect x="3" y="56" width="90" height="13" rx="4" fill="#10151f" />
+              <path className="timbre-campana" d="M10 56a38 38 0 0 1 76 0Z" fill="#ffffff" stroke="#121a2e" strokeWidth="5" strokeLinejoin="round" />
+              <rect x="3" y="56" width="90" height="13" rx="4" fill="#121a2e" />
             </svg>
-            <span className="max-w-min underline lg:max-w-[13ch] decoration-2 underline-offset-4 group-hover:decoration-4">
+            <span className="max-w-min underline lg:w-max lg:max-w-[13ch] decoration-2 underline-offset-4 group-hover:decoration-4">
               <span className="lg:hidden">{tidy ? messShort : tidyShort}</span>
               <span className="max-lg:hidden">{tidy ? messLabel : tidyLabel}</span>
             </span>
