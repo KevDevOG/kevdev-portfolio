@@ -37,6 +37,7 @@ trabajamos, trabajos que se pueden probar, dudas y contacto.
 - Habla Kevin en primera persona y tutea. Frases que diría en voz alta.
 - Nada de palabras de oficina: «alcance», «solución», «consulta con contexto».
 - Cada sección se entiende sin haber leído la anterior.
+- La foto de Kevin va una sola vez, en «Hola, soy Kevin», enmarcada como una copia en papel.
 - Los ejemplos de «¿Qué negocio tienes?» son inventados y la web lo dice.
 
 ## Gestos de cada sección
