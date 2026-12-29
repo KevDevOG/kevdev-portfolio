@@ -4,14 +4,10 @@ import Letters from "./Letters";
 
 export default function Hero() {
   const t = useTranslations("Hero");
-  const s = useTranslations("Solutions");
-  const notes = [
-    ...(["r1", "r2", "r3", "r4", "r5"] as const).map((row) => ({
-      ask: s(`${row}_v`),
-      solution: s(`${row}_h`),
-    })),
-    { ask: t("extra_v"), solution: t("extra_h") },
-  ];
+  const notes = (["n1", "n2", "n3", "n4", "n5", "n6"] as const).map((note) => ({
+    ask: t(`${note}_v`),
+    solution: t(`${note}_h`),
+  }));
 
   return (
     <section

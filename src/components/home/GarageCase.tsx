@@ -9,7 +9,7 @@ type Side = "client" | "owner";
 
 export default function GarageCase() {
   const t = useTranslations("Garage");
-  const [side, setSide] = useState<Side>("owner");
+  const [side, setSide] = useState<Side>("client");
   const counter = useRef<HTMLDivElement>(null);
   const previousTop = useRef<number | null>(null);
 
@@ -134,9 +134,7 @@ export default function GarageCase() {
               {steps("o")}
             </div>
             <div className="lg:col-span-5 lg:col-start-8 lg:pt-14">
-              <h4 className="font-bold text-melocoton">{t("decision_t")}</h4>
-              <p className="voz mt-2">{t("decision")}</p>
-              <p className="mt-6">{t("private")}</p>
+              <p className="voz">{t("decision")}</p>
             </div>
           </div>
         </div>

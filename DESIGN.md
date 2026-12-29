@@ -25,10 +25,19 @@ desorden, tocas el timbre y cada uno encuentra su sitio.
   Suena solo al pulsarlo.
 - Se detiene cuando nada se mueve o cuando sale de la pantalla.
 - Con movimiento reducido o sin JavaScript aparecen ya ordenadas.
-- El contenido se repite en «Soluciones»: nadie necesita jugar para entenderlo.
+- El contenido se repite en «¿Qué negocio tienes?»: nadie necesita jugar para entenderlo.
 
 - La onda (`wave.ts`): al tocar el timbre sale un anillo y cada letra del titular
   salta cuando le llega. Una nota que cae con fuerza provoca una onda pequeña.
+
+## Orden y voz
+La página es una conversación: quién soy, qué haría en tu negocio, cómo
+trabajamos, trabajos que se pueden probar, dudas y contacto.
+
+- Habla Kevin en primera persona y tutea. Frases que diría en voz alta.
+- Nada de palabras de oficina: «alcance», «solución», «consulta con contexto».
+- Cada sección se entiende sin haber leído la anterior.
+- Los ejemplos de «¿Qué negocio tienes?» son inventados y la web lo dice.
 
 ## Gestos de cada sección
 Un gesto por sección, y cada uno cuenta algo de su contenido.
@@ -38,8 +47,8 @@ Un gesto por sección, y cada uno cuenta algo de su contenido.
 | Garage Studios | Las letras se mueven como un medidor de sonido | scroll, `.nivel` |
 | KevPhones | El móvil gira como al revisarlo para valorarlo | scroll, `.inspecciona` |
 | Luz y Lila (papelería) | La captura se despliega como un papel | scroll, `FoldedShot` |
-| Soluciones | Cada solución cae como un sello | una vez, `Alive` + `.sello` |
-| El estudio | Entra en diagonal y se endereza; los pasos caen | scroll y una vez |
+| ¿Qué negocio tienes? | El cliente habla, la nota cruza el mostrador y la solución cae como un sello | al elegir, `Examples` |
+| Cómo trabajamos | Entra en diagonal y se endereza; los números caen | scroll y una vez |
 | Contacto | El mensaje se escribe en una nota, se pliega y vuela | al enviar |
 | Menú del móvil | Sale como un mostrador | al abrir |
 | Cambio de página o idioma | El mostrador sube y barre la pantalla | `@view-transition`, `PageLink` |
@@ -56,7 +65,7 @@ negro, que ya usa la competencia.
 
 | Token | Valor | Función |
 |---|---|---|
-| `noche` | #17233F | Cabecera, portada y «El estudio». Texto blanco |
+| `noche` | #17233F | Cabecera, portada, «Cómo trabajamos» y tu lado del mostrador. Texto blanco |
 | `melocoton` | #FFB28C | Mostrador, soluciones, sellos y acción de la cabecera |
 | `melocoton-oscuro` | #E88F63 | Canto del mostrador |
 | `tinta` | #121A2E | Texto, botones, lado del negocio y contacto |

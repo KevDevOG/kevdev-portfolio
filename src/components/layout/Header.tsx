@@ -6,9 +6,10 @@ import Logo from "./Logo";
 import PageLink from "./PageLink";
 
 const sections = [
+  { hash: "kevin", label: "who" },
+  { hash: "que-hago", label: "what" },
+  { hash: "como", label: "how" },
   { hash: "proyectos", label: "projects" },
-  { hash: "soluciones", label: "solutions" },
-  { hash: "estudio", label: "studio" },
   { hash: "contacto", label: "contact" },
 ] as const;
 
@@ -35,7 +36,7 @@ export default function Header() {
         </PageLink>
 
         <nav aria-label={t("main")} className="hidden items-center gap-7 lg:flex">
-          {sections.slice(0, 3).map(({ hash, label }) => (
+          {sections.slice(0, -1).map(({ hash, label }) => (
             <PageLink
               key={hash}
               href={{ pathname: "/", hash }}

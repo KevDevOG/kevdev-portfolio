@@ -317,25 +317,30 @@
     transform: rotate(-2deg);
   }
 
-  tr:nth-child(even) .sello {
-    transform: rotate(1.5deg);
-  }
-
-  [data-anima] [data-vivo]:not([data-visto]) :is(.sello, .cae) {
+  [data-anima] [data-vivo]:not([data-visto]) .cae {
     opacity: 0;
-  }
-
-  [data-anima] [data-visto] .sello {
-    animation: sellar 420ms 180ms both;
-  }
-
-  [data-anima] [data-visto] .voz {
-    animation: golpe 260ms 330ms ease-out;
   }
 
   [data-anima] [data-visto] .cae {
     transform-origin: 50% 100%;
     animation: caer 760ms calc(var(--i) * 140ms) both;
+  }
+
+  /* Al elegir negocio: el cliente habla, la nota cruza el mostrador y respondes tú */
+  .escena[data-cambia] .escena-voz {
+    animation: hablar 340ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  }
+
+  .escena[data-cambia] .escena-nota {
+    animation: cruzar 520ms 260ms cubic-bezier(0.3, 1.2, 0.4, 1) both;
+  }
+
+  .escena[data-cambia] .escena-fin {
+    animation: hablar 340ms 700ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  }
+
+  .escena-sello[data-cambia] {
+    animation: sellar 420ms 950ms both;
   }
 
   /* El menú del móvil sale como un mostrador */
@@ -646,6 +651,20 @@ header {
   }
 }
 
+@keyframes hablar {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) rotate(-2deg) scale(0.92);
+  }
+}
+
+@keyframes cruzar {
+  from {
+    opacity: 0;
+    transform: translateY(-5rem) rotate(-14deg);
+  }
+}
+
 @keyframes sellar {
   0% {
     opacity: 0;
@@ -658,12 +677,6 @@ header {
   }
   62% {
     transform: scale(1.04) rotate(-3deg);
-  }
-}
-
-@keyframes golpe {
-  35% {
-    transform: translateX(-6px) rotate(-0.5deg);
   }
 }
 
@@ -859,5 +872,6 @@ header {
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
     animation-duration: 0ms !important;
+    animation-delay: 0ms !important;
   }
 }

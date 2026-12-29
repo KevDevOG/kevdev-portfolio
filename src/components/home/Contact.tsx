@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { contact } from "@/lib/contact";
+import { EXAMPLE_EVENT, type ExampleDetail } from "./Examples";
 
 type Field = "name" | "message";
 
@@ -19,6 +20,25 @@ export default function Contact() {
   const timers = useRef<number[]>([]);
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+  // «Quiero algo así» rellena el mensaje, sin pisar lo que ya se haya escrito.
+  useEffect(() => {
+    const filled: Record<string, string> = {};
+    const receive = (event: Event) => {
+      const { business, message } = (event as CustomEvent<ExampleDetail>).detail;
+      const put = (key: "business" | "message", text: string) => {
+        const field = form.current?.elements.namedItem(key) as HTMLInputElement | null;
+        if (!field || (field.value && field.value !== filled[key])) return;
+        field.value = filled[key] = text;
+        setDraft((current) => ({ ...current, [key]: text }));
+      };
+      put("business", business);
+      put("message", message);
+      setErrors((current) => ({ ...current, message: undefined }));
+    };
+    window.addEventListener(EXAMPLE_EVENT, receive);
+    return () => window.removeEventListener(EXAMPLE_EVENT, receive);
+  }, []);
 
   const compose = (name: string, business: string, message: string) =>
     [
@@ -125,7 +145,7 @@ export default function Contact() {
             <div className="billete">
               <div className="billete-papel">
                 <p className="billete-texto">
-                  {compose(draft.name || "…", draft.business, draft.message).map((line, index) => (
+                  {compose(draft.name || "___", draft.business, draft.message).map((line, index) => (
                     <span key={index} className="block">{line}</span>
                   ))}
                 </p>
@@ -134,7 +154,13 @@ export default function Contact() {
           </div>
           <div>
             <button type="submit" className="boton w-full cursor-pointer max-[359px]:px-4 max-[359px]:whitespace-normal md:w-auto">{t("submit")}</button>
-            <p className="mt-4 max-w-[52ch] text-[0.9375rem] text-tinta-suave">{t("notice")}</p>
+            <h3 className="mt-6 font-bold">{t("then")}</h3>
+            <ol className="mt-1 list-decimal space-y-1 pl-5">
+              <li>{t("then1")}</li>
+              <li>{t("then2")}</li>
+              <li>{t("then3")}</li>
+            </ol>
+            <p className="mt-3 text-[0.9375rem] text-tinta-suave">{t("private")}</p>
             <div role="status">
               {url && (
                 <p className="mt-4 border-l-8 border-melocoton pl-4">
