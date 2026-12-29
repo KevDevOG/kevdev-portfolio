@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Body, Constraint, Engine, IEventCollision } from "matter-js";
+import { ding } from "./ding";
 import { wave } from "./wave";
 
 export interface Note {
@@ -252,20 +253,6 @@ function createStage(
 }
 
 /** Un «ding» breve. Solo suena cuando alguien toca el timbre. */
-function ding(audio: AudioContext) {
-  [2093, 4186, 5588].forEach((frequency, index) => {
-    const tone = audio.createOscillator();
-    const volume = audio.createGain();
-    const now = audio.currentTime;
-    tone.frequency.value = frequency;
-    volume.gain.setValueAtTime(0.06 / (index + 1), now);
-    volume.gain.exponentialRampToValueAtTime(0.0001, now + 1.1 / (index + 1));
-    tone.connect(volume).connect(audio.destination);
-    tone.start(now);
-    tone.stop(now + 1.2);
-  });
-}
-
 export default function CounterNotes({
   notes,
   tidyLabel,
@@ -286,7 +273,6 @@ export default function CounterNotes({
 }) {
   const area = useRef<HTMLUListElement>(null);
   const stage = useRef<Stage | null>(null);
-  const audio = useRef<AudioContext | null>(null);
   const [tidy, setTidy] = useState(false);
   const [ready, setReady] = useState(false);
   const [rings, setRings] = useState(0);
@@ -317,8 +303,7 @@ export default function CounterNotes({
   const ring = (event: React.MouseEvent<HTMLButtonElement>) => {
     const bell = event.currentTarget.getBoundingClientRect();
     wave(document.getElementById(titleId), bell.left + 40, bell.top, 1);
-    audio.current ??= new AudioContext();
-    ding(audio.current);
+    ding();
     setRings((count) => count + 1);
     const next = !tidy;
     // Con movimiento reducido las notas ya están colocadas: solo se dan la vuelta.

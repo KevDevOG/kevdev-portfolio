@@ -326,21 +326,222 @@
     animation: caer 760ms calc(var(--i) * 140ms) both;
   }
 
-  /* Al elegir negocio: el cliente habla, la nota cruza el mostrador y respondes tú */
-  .escena[data-cambia] .escena-voz {
-    animation: hablar 340ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  /* «¿Qué negocio tienes?»: elegir oficio y probarlo desde los dos lados */
+  .oficio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 100%;
+    min-height: 6.25rem;
+    padding: 0.75rem 0.375rem;
+    background: var(--color-white);
+    border: 3px solid transparent;
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 160ms;
   }
 
-  .escena[data-cambia] .escena-nota {
-    animation: cruzar 520ms 260ms cubic-bezier(0.3, 1.2, 0.4, 1) both;
+  .oficio:hover {
+    border-color: var(--color-tinta);
   }
 
-  .escena[data-cambia] .escena-fin {
-    animation: hablar 340ms 700ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  input:checked + .oficio {
+    background: var(--color-melocoton);
+    transform: rotate(-2deg);
   }
 
-  .escena-sello[data-cambia] {
-    animation: sellar 420ms 950ms both;
+  input:focus-visible + :is(.oficio, .opcion) {
+    outline: 3px solid var(--color-tinta);
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 1024px) {
+    .oficio {
+      min-height: 9rem;
+      font-size: 1.125rem;
+    }
+  }
+
+  .paso {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-top: 0.5rem;
+    font-size: 0.9375rem;
+    border-top: 6px solid var(--color-borde);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .paso[aria-current] {
+    border-color: var(--color-melocoton-oscuro);
+  }
+
+  @media (min-width: 1024px) {
+    .paso {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.25rem;
+    }
+  }
+
+  .prueba {
+    scroll-margin-top: -1.25rem;
+  }
+
+  .movil {
+    width: 100%;
+    max-width: 21rem;
+    margin-inline: auto;
+    overflow: hidden;
+    background: var(--color-white);
+    border: 10px solid var(--color-tinta);
+    border-radius: 2.25rem;
+    min-height: 27rem;
+  }
+
+  @media (min-width: 1024px) {
+    .movil {
+      min-height: 32rem;
+    }
+  }
+
+  .movil:focus {
+    outline: none;
+  }
+
+  .opcion {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.375rem 0.875rem;
+    border: 2px solid var(--color-borde);
+    border-radius: 0.625rem;
+    font-weight: 600;
+    line-height: 1.15;
+    cursor: pointer;
+  }
+
+  .opcion:hover {
+    border-color: var(--color-tinta);
+  }
+
+  input:checked + .opcion {
+    background: var(--color-tinta);
+    border-color: var(--color-tinta);
+    color: var(--color-white);
+  }
+
+  .globo {
+    width: fit-content;
+    max-width: 88%;
+    text-wrap: balance;
+    padding: 0.75rem 1rem;
+    border-radius: 1rem 1rem 0.25rem;
+  }
+
+  .globo-respuesta {
+    border-radius: 1rem 1rem 1rem 0.25rem;
+  }
+
+  .hueco {
+    display: flex;
+    align-items: center;
+    min-height: 13rem;
+    padding: 1.5rem;
+    border: 3px dashed var(--color-cielo);
+  }
+
+  .prueba-sello {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.875rem;
+    padding: 0.375rem 0.75rem;
+    background: var(--color-melocoton);
+    font-weight: 800;
+    font-size: 1.25rem;
+    line-height: 1.1;
+    transform: rotate(-8deg);
+  }
+
+  .prueba-mostrador {
+    border-top: 10px solid var(--color-melocoton-oscuro);
+  }
+
+  /* En el móvil solo se ve un lado: al pedir, le das la vuelta al mostrador */
+  @media (width < 1024px) {
+    .prueba[data-paso="got"] .prueba-cliente,
+    .prueba:not([data-paso="got"]) .prueba-negocio {
+      display: none;
+    }
+
+    .prueba[data-paso="got"] .prueba-mostrador {
+      border-block: 0 10px;
+      border-style: solid;
+      border-color: var(--color-melocoton-oscuro);
+    }
+
+    .prueba :is(.prueba-cliente, .prueba-negocio) {
+      min-height: 30rem;
+    }
+
+    /* Con la respuesta dada, el teléfono se acorta y asoma el cierre */
+    .prueba[data-paso="done"] .prueba-cliente {
+      min-height: 0;
+    }
+
+    .prueba[data-paso="done"] .movil {
+      min-height: 16rem;
+    }
+
+    .prueba[data-movido] :is(.prueba-cliente, .prueba-negocio) {
+      animation: girar-lado 420ms cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .prueba-mostrador {
+      border-width: 0 10px;
+      border-style: solid;
+      border-color: var(--color-melocoton-oscuro);
+    }
+
+    .prueba-negocio {
+      min-height: 35rem;
+      display: grid;
+      align-items: center;
+    }
+
+    .prueba-negocio > * {
+      width: 100%;
+    }
+
+    .prueba-cliente {
+      display: grid;
+      align-items: center;
+    }
+  }
+
+  .prueba[data-paso="got"] .prueba-nota {
+    animation: cruzar 700ms cubic-bezier(0.3, 0.9, 0.4, 1) both;
+  }
+
+  .prueba[data-paso="got"] .timbre-pulsador,
+  .prueba[data-paso="got"] .timbre-campana {
+    animation-delay: 380ms;
+  }
+
+  .prueba .prueba-sello {
+    animation: sellar 420ms 80ms both;
+  }
+
+  .prueba .globo-respuesta {
+    animation: hablar 380ms 520ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
   }
 
   /* El menú del móvil sale como un mostrador */
@@ -659,9 +860,25 @@ header {
 }
 
 @keyframes cruzar {
-  from {
+  0% {
     opacity: 0;
-    transform: translateY(-5rem) rotate(-14deg);
+    transform: translateX(-34rem) rotate(-22deg) scale(0.6);
+  }
+  12% {
+    opacity: 1;
+  }
+  55% {
+    transform: translate(-14rem, -5rem) rotate(9deg) scale(0.95);
+  }
+  82% {
+    transform: translateY(0.5rem) rotate(-3deg);
+  }
+}
+
+@keyframes girar-lado {
+  from {
+    transform: perspective(1200px) rotateX(-38deg);
+    opacity: 0.4;
   }
 }
 

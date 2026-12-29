@@ -38,7 +38,8 @@ trabajamos, trabajos que se pueden probar, dudas y contacto.
 - Nada de palabras de oficina: «alcance», «solución», «consulta con contexto».
 - Cada sección se entiende sin haber leído la anterior.
 - La foto de Kevin va una sola vez, en «Hola, soy Kevin», enmarcada como una copia en papel.
-- Los ejemplos de «¿Qué negocio tienes?» son inventados y la web lo dice.
+- «¿Qué negocio tienes?» es una prueba: no envía nada y la web lo dice. A tu lado llega
+  una nota de papel, nunca un panel de gestión inventado.
 
 ## Gestos de cada sección
 Un gesto por sección, y cada uno cuenta algo de su contenido.
@@ -48,7 +49,7 @@ Un gesto por sección, y cada uno cuenta algo de su contenido.
 | Garage Studios | Las letras se mueven como un medidor de sonido | scroll, `.nivel` |
 | KevPhones | El móvil gira como al revisarlo para valorarlo | scroll, `.inspecciona` |
 | Luz y Lila (papelería) | La captura se despliega como un papel | scroll, `FoldedShot` |
-| ¿Qué negocio tienes? | El cliente habla, la nota cruza el mostrador y la solución cae como un sello | al elegir, `Examples` |
+| ¿Qué negocio tienes? | El visitante juega los dos lados: pide en el móvil, la nota cruza el mostrador, suena el timbre y contesta | al tocar, `TryIt` |
 | Cómo trabajamos | Entra en diagonal y se endereza; los números caen | scroll y una vez |
 | Contacto | El mensaje se escribe en una nota, se pliega y vuela | al enviar |
 | Menú del móvil | Sale como un mostrador | al abrir |

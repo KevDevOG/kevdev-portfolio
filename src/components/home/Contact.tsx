@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { contact } from "@/lib/contact";
-import { EXAMPLE_EVENT, type ExampleDetail } from "./Examples";
+import { EXAMPLE_EVENT, type ExampleDetail } from "./TryIt";
 
 type Field = "name" | "message";
 

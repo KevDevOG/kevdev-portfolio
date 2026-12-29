@@ -67,12 +67,12 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   // Solo se envían al navegador los textos de los componentes interactivos.
-  const { Nav, Examples, Garage, Contact, Footer } = await getMessages();
+  const { Nav, TryIt, Garage, Contact, Footer } = await getMessages();
 
   return (
     <html lang={locale} className={bricolage.variable}>
       <body className="font-sans">
-        <NextIntlClientProvider messages={{ Nav, Examples, Garage, Contact, Footer }}>
+        <NextIntlClientProvider messages={{ Nav, TryIt, Garage, Contact, Footer }}>
           {children}
         </NextIntlClientProvider>
         <Analytics />
