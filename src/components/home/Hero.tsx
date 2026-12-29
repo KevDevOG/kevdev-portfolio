@@ -1,14 +1,9 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import CounterNotes from "./CounterNotes";
-
-const phone =
-  "absolute bottom-0 overflow-hidden rounded-t-[1.75rem] border-[7px] border-b-0 border-tinta bg-black lg:rounded-t-[2.5rem] lg:border-[10px] lg:border-b-0";
 
 export default function Hero() {
   const t = useTranslations("Hero");
   const s = useTranslations("Solutions");
-  const k = useTranslations("Kev");
   const notes = [
     ...(["r1", "r2", "r3", "r4", "r5"] as const).map((row) => ({
       ask: s(`${row}_v`),
@@ -40,32 +35,7 @@ export default function Hero() {
             <p className="order-3 max-w-[44ch] font-medium leading-snug lg:order-2 lg:text-xl lg:leading-snug">{t("text")}</p>
           </>
         }
-      >
-        <div className="marco absolute inset-0">
-          <div className={`${phone} right-2 h-[88%] w-[44%] max-w-[210px] md:right-10 lg:right-5 lg:h-[76%] lg:w-[24vw] lg:max-w-[340px]`}>
-            <Image
-              src="/projects/kevphones-valoracion-movil.webp"
-              alt={k("shot_alt")}
-              width={1170}
-              height={1992}
-              sizes="(min-width: 1024px) 340px, 210px"
-              loading="eager"
-              className="w-full"
-            />
-          </div>
-          <div className={`${phone} right-[38%] h-[74%] w-[46%] max-w-[210px] md:right-52 lg:right-[min(19.5vw,17.5rem)] lg:h-[63%] lg:w-[20.5vw] lg:max-w-[290px]`}>
-            <Image
-              src="/projects/garage-reservas-movil.webp"
-              alt={t("shot_alt")}
-              width={1170}
-              height={1980}
-              sizes="(min-width: 1024px) 310px, 210px"
-              loading="eager"
-              className="w-full"
-            />
-          </div>
-        </div>
-      </CounterNotes>
+      />
     </section>
   );
 }

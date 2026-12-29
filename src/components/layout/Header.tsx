@@ -55,7 +55,7 @@ export default function Header() {
           <Link
             href={{ pathname: "/", hash: "contacto" }}
             onClick={close}
-            className="enlace max-[359px]:hidden"
+            className="enlace max-[379px]:hidden"
           >
             {t("contact")}
           </Link>

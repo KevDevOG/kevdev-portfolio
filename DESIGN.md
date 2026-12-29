@@ -18,6 +18,7 @@ desorden, tocas el timbre y cada uno encuentra su sitio.
 ## Animación firma: las notas y el timbre
 `src/components/home/CounterNotes.tsx`, con física de `matter-js`.
 - Al cargar, seis notas con frases de clientes caen sobre el mostrador, una vez.
+- Detrás de las notas solo hay color: ninguna captura ni texto que puedan tapar.
 - Con ratón se agarran y se lanzan. En táctil saltan al tocarlas y la página
   se sigue desplazando.
 - El timbre las ordena y les da la vuelta: cada pregunta enseña su solución.

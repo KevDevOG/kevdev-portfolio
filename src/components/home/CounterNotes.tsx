@@ -71,7 +71,9 @@ function createStage(M: typeof import("matter-js"), area: HTMLElement): Stage {
     Composite.clear(engine.world, false);
     width = area.clientWidth;
     const height = area.clientHeight;
-    const wall = { isStatic: true, friction: 0.8 };
+    // En pantallas estrechas caen más planas para no apilarse sobre el titular.
+    const tilt = width < 600 ? 0.25 : 1;
+    const wall = { isStatic: true, friction: 0.3 };
     Composite.add(engine.world, [
       Bodies.rectangle(width / 2, height + 100, width * 3, 200, wall),
       Bodies.rectangle(-100, 0, 200, 6000, wall),
@@ -86,10 +88,11 @@ function createStage(M: typeof import("matter-js"), area: HTMLElement): Stage {
       const y = fromTop || !start ? -90 - index * 170 : start.y;
       const body = Bodies.rectangle(x, y, w, h, {
         restitution: 0.32,
-        friction: 0.55,
+        friction: 0.12,
+        frictionStatic: 0.2,
         frictionAir: 0.012,
         density: 0.0012,
-        angle: fromTop ? (index % 2 ? 0.42 : -0.5) : start ? previous[index].body.angle : 0,
+        angle: fromTop ? (index % 2 ? 0.42 : -0.5) * tilt : start ? previous[index].body.angle : 0,
       });
       Composite.add(engine.world, body);
       return { el, body, w, h };
@@ -154,7 +157,7 @@ function createStage(M: typeof import("matter-js"), area: HTMLElement): Stage {
     if (!first) {
       items.forEach(({ body }, index) => {
         Body.setVelocity(body, { x: ((index % 3) - 1) * 6, y: -12 - (index % 2) * 5 });
-        Body.setAngularVelocity(body, index % 2 ? 0.07 : -0.06);
+        Body.setAngularVelocity(body, (index % 2 ? 0.07 : -0.06) * (width < 600 ? 0.35 : 1));
       });
     }
     run();
@@ -245,13 +248,11 @@ export default function CounterNotes({
   notes,
   tidyLabel,
   messLabel,
-  children,
   footer,
 }: {
   notes: Note[];
   tidyLabel: string;
   messLabel: string;
-  children: React.ReactNode;
   footer: React.ReactNode;
 }) {
   const area = useRef<HTMLUListElement>(null);
@@ -295,8 +296,7 @@ export default function CounterNotes({
 
   return (
     <>
-      <div className="relative min-h-[250px] flex-1">
-        {children}
+      <div className="relative min-h-[270px] flex-1">
         <ul ref={area} data-ready={ready} data-orden={tidy} className="mesa">
           {notes.map(({ ask, solution }, index) => (
             <li key={ask} data-nota className="nota" style={{ "--i": index } as React.CSSProperties}>
