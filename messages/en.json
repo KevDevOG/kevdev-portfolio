@@ -18,7 +18,9 @@
     "extra_v": "“My orders are a mess.”",
     "extra_h": "Tell me and we’ll sort it out",
     "bell_tidy": "Ring the bell to tidy up",
-    "bell_mess": "Ring again to bring back the mess"
+    "bell_mess": "Ring again to bring back the mess",
+    "bell_tidy_short": "Tidy up",
+    "bell_mess_short": "Again"
   },
   "Garage": {
     "title": "Requesting a session, with clear details from the start.",

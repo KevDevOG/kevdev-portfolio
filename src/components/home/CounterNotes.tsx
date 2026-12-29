@@ -71,8 +71,9 @@ function createStage(M: typeof import("matter-js"), area: HTMLElement): Stage {
     Composite.clear(engine.world, false);
     width = area.clientWidth;
     const height = area.clientHeight;
-    // En pantallas estrechas caen más planas para no apilarse sobre el titular.
-    const tilt = width < 600 ? 0.25 : 1;
+    // En pantallas estrechas caen en dos columnas y casi planas: el montón no llega al titular.
+    const narrow = width < 600;
+    const tilt = narrow ? 0.22 : 1;
     const wall = { isStatic: true, friction: 0.3 };
     Composite.add(engine.world, [
       Bodies.rectangle(width / 2, height + 100, width * 3, 200, wall),
@@ -82,7 +83,9 @@ function createStage(M: typeof import("matter-js"), area: HTMLElement): Stage {
     items = elements.map((el, index) => {
       const w = el.offsetWidth;
       const h = el.offsetHeight;
-      const lane = w / 2 + ((index * 0.37 + 0.12) % 1) * Math.max(width - w, 0);
+      const room = Math.max(width - w, 0);
+      const sway = Math.max(width / 2 - w, 0) * ((index * 0.37 + 0.12) % 1);
+      const lane = w / 2 + (narrow ? (index % 2 ? room - sway : sway) : ((index * 0.37 + 0.12) % 1) * room);
       const start = previous[index]?.body.position;
       const x = fromTop || !start ? lane : Math.min(Math.max(start.x, w / 2), width - w / 2);
       const y = fromTop || !start ? -90 - index * 170 : start.y;
@@ -155,9 +158,10 @@ function createStage(M: typeof import("matter-js"), area: HTMLElement): Stage {
     elements.forEach((el) => (el.style.transition = "none"));
     build(first);
     if (!first) {
+      const calm = width < 600 ? 0.2 : 1;
       items.forEach(({ body }, index) => {
-        Body.setVelocity(body, { x: ((index % 3) - 1) * 6, y: -12 - (index % 2) * 5 });
-        Body.setAngularVelocity(body, (index % 2 ? 0.07 : -0.06) * (width < 600 ? 0.35 : 1));
+        Body.setVelocity(body, { x: ((index % 3) - 1) * 6 * calm, y: -12 - (index % 2) * 5 });
+        Body.setAngularVelocity(body, (index % 2 ? 0.07 : -0.06) * calm);
       });
     }
     run();
@@ -173,8 +177,10 @@ function createStage(M: typeof import("matter-js"), area: HTMLElement): Stage {
     const { w, h } = items[0];
     const columns = Math.max(1, Math.min(3, Math.floor((width + GAP) / (w + GAP))));
     const rows = Math.ceil(items.length / columns);
+    const spare = width - columns * w - (columns - 1) * GAP;
+    const left = width < 600 ? spare / 2 : spare;
     items.forEach(({ el, body }, index) => {
-      const x = width - columns * w - (columns - 1) * GAP + (index % columns) * (w + GAP);
+      const x = left + (index % columns) * (w + GAP);
       const y = area.clientHeight - (rows - Math.floor(index / columns)) * (h + GAP);
       // El giro se normaliza para que la nota no dé vueltas de más al colocarse.
       const angle = Math.atan2(Math.sin(body.angle), Math.cos(body.angle));
@@ -248,11 +254,15 @@ export default function CounterNotes({
   notes,
   tidyLabel,
   messLabel,
+  tidyShort,
+  messShort,
   footer,
 }: {
   notes: Note[];
   tidyLabel: string;
   messLabel: string;
+  tidyShort: string;
+  messShort: string;
   footer: React.ReactNode;
 }) {
   const area = useRef<HTMLUListElement>(null);
@@ -296,7 +306,7 @@ export default function CounterNotes({
 
   return (
     <>
-      <div className="relative min-h-[270px] flex-1">
+      <div className="relative min-h-[232px] flex-1">
         <ul ref={area} data-ready={ready} data-orden={tidy} className="mesa">
           {notes.map(({ ask, solution }, index) => (
             <li key={ask} data-nota className="nota" style={{ "--i": index } as React.CSSProperties}>
@@ -309,15 +319,15 @@ export default function CounterNotes({
         </ul>
       </div>
       <div className="mostrador">
-        <div className="marco flex flex-wrap items-center gap-x-8 gap-y-3 py-4 lg:flex-nowrap lg:py-7">
+        <div className="marco flex flex-wrap items-center gap-x-3 gap-y-2.5 py-3 lg:gap-x-8 lg:flex-nowrap lg:py-7">
           {footer}
           <button
             type="button"
             onClick={ring}
             disabled={!ready}
-            className="timbre group order-1 flex min-h-14 cursor-pointer items-center gap-3 text-left font-bold leading-tight lg:order-3 lg:ml-auto lg:text-xl"
+            className="timbre group order-2 ml-auto flex min-h-14 cursor-pointer items-center gap-2 text-left max-[359px]:gap-1.5 font-bold leading-tight lg:order-3 lg:text-xl"
           >
-            <svg key={rings} data-suena={rings > 0} viewBox="0 0 96 72" aria-hidden="true" className="w-16 shrink-0 lg:w-21">
+            <svg key={rings} data-suena={rings > 0} viewBox="0 0 96 72" aria-hidden="true" className="w-14 shrink-0 max-[359px]:w-9 lg:w-21">
               <g className="timbre-pulsador">
                 <rect x="43" y="4" width="10" height="18" fill="#10151f" />
                 <rect x="36" y="2" width="24" height="9" rx="4.5" fill="#10151f" />
@@ -325,8 +335,9 @@ export default function CounterNotes({
               <path className="timbre-campana" d="M10 56a38 38 0 0 1 76 0Z" fill="#ff6a3d" stroke="#10151f" strokeWidth="5" strokeLinejoin="round" />
               <rect x="3" y="56" width="90" height="13" rx="4" fill="#10151f" />
             </svg>
-            <span className="max-w-[13ch] underline decoration-2 underline-offset-4 group-hover:decoration-4">
-              {tidy ? messLabel : tidyLabel}
+            <span className="max-w-min underline lg:max-w-[13ch] decoration-2 underline-offset-4 group-hover:decoration-4">
+              <span className="lg:hidden">{tidy ? messShort : tidyShort}</span>
+              <span className="max-lg:hidden">{tidy ? messLabel : tidyLabel}</span>
             </span>
           </button>
         </div>

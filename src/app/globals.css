@@ -147,7 +147,7 @@
   /* Las notas de los clientes, encima del mostrador */
   .mesa {
     --ancho: 9.75rem;
-    --alto: 4.5rem;
+    --alto: 3.75rem;
     position: absolute;
     z-index: 3;
     inset: 0 0.75rem;
@@ -173,6 +173,12 @@
     transition: transform 620ms cubic-bezier(0.3, 1.35, 0.5, 1) calc(var(--i) * 55ms);
   }
 
+  @media (width < 360px) {
+    .mesa {
+      --ancho: 8.75rem;
+    }
+  }
+
   .nota-giro {
     display: block;
     position: relative;
@@ -185,6 +191,21 @@
   .mesa[data-orden="false"][data-ready="true"] .nota-giro {
     transform: none;
     transition-delay: 0ms;
+  }
+
+  /* En móvil se apilan planas; el desorden lo pone una inclinación solo visual */
+  @media (width < 600px) {
+    .mesa[data-orden="false"][data-ready="true"] .nota-giro {
+      transform: rotate(-5deg);
+    }
+
+    .mesa[data-orden="false"][data-ready="true"] .nota:nth-child(3n + 2) .nota-giro {
+      transform: rotate(4deg);
+    }
+
+    .mesa[data-orden="false"][data-ready="true"] .nota:nth-child(3n) .nota-giro {
+      transform: rotate(6deg);
+    }
   }
 
   .mesa[data-orden="false"][data-ready="true"] .nota {
@@ -200,10 +221,10 @@
     inset: 0;
     display: flex;
     align-items: center;
-    padding: 0.5rem 0.875rem;
+    padding: 0.25rem 0.75rem;
     color: var(--color-tinta);
     font-weight: 700;
-    font-size: 1.0625rem;
+    font-size: 1rem;
     line-height: 1.06;
     letter-spacing: -0.02em;
     backface-visibility: hidden;
@@ -226,6 +247,26 @@
     .nota-cara {
       padding: 0.75rem 1.5rem;
       font-size: 1.75rem;
+    }
+  }
+
+  @media (min-width: 1024px) and (width < 1280px) {
+    .mesa {
+      --ancho: 14rem;
+      --alto: 7rem;
+      width: 47vw;
+    }
+
+    .nota-cara {
+      padding-inline: 1.25rem;
+      font-size: 1.5rem;
+    }
+  }
+
+  @media (width < 360px) {
+    .nota-cara {
+      padding-inline: 0.625rem;
+      font-size: 0.875rem;
     }
   }
 

@@ -18,7 +18,9 @@
     "extra_v": "«Tengo un lío con los pedidos.»",
     "extra_h": "Cuéntamelo y lo vemos",
     "bell_tidy": "Toca el timbre y pon orden",
-    "bell_mess": "Tócalo otra vez y vuelve el lío"
+    "bell_mess": "Tócalo otra vez y vuelve el lío",
+    "bell_tidy_short": "Pon orden",
+    "bell_mess_short": "Otra vez"
   },
   "Garage": {
     "title": "Pedir una sesión, con los datos claros desde el principio.",
