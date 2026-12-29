@@ -10,6 +10,7 @@ export const routing = defineRouting({
 
   // Localized pathnames for legal pages
   pathnames: {
+    '/': '/',
     '/aviso-legal': {
       es: '/aviso-legal',
       en: '/legal-notice'

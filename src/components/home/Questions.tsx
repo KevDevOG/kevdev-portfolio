@@ -1,0 +1,24 @@
+import { useTranslations } from "next-intl";
+
+export default function Questions() {
+  const t = useTranslations("FAQ");
+
+  return (
+    <section aria-labelledby="preguntas-titulo" className="marco pb-18 lg:pb-30">
+      <div className="max-w-[760px] lg:ml-auto">
+        <h2 id="preguntas-titulo" className="titulo">{t("title")}</h2>
+        <div className="mt-8 lg:mt-10">
+          {([1, 2, 3, 4, 5, 6] as const).map((n) => (
+            <details key={n} className="group border-b border-borde">
+              <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+                {t(`q${n}`)}
+                <span aria-hidden="true" className="text-2xl font-normal leading-none text-cobalto group-open:rotate-45">+</span>
+              </summary>
+              <p className="max-w-[62ch] pb-6">{t(`a${n}`)}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
