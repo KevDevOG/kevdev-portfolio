@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { ding } from "./ding";
 import { NAME_LIMIT, exampleLink, readExample } from "./exampleLink";
+import TradeScene, { Mark, drawnGroup } from "./TradeScene";
 import { TradeIcon, trades, type Trade } from "./tradeIcons";
 
 /** Lo elegido viaja al formulario para no tener que escribirlo dos veces. */
@@ -32,17 +33,18 @@ export default function TryIt() {
   const trade = chosen ?? guest.trade ?? "pelu";
   const name = typed ?? guest.name;
   const [share, setShare] = useState<{ link: string; copied: boolean } | null>(null);
-  const [picks, setPicks] = useState<{ a: number; b: number }>({ a: 1, b: 1 });
+  const [picks, setPicks] = useState<{ a: 1 | 2 | 3; b: 1 | 2 | 3 }>({ a: 1, b: 1 });
   const [stage, setStage] = useState<Stage>("ask");
   const [answer, setAnswer] = useState<"ok" | "alt">("ok");
   const [moved, setMoved] = useState(false);
   const scene = useRef<HTMLDivElement>(null);
   const phone = useRef<HTMLDivElement>(null);
   const desk = useRef<HTMLDivElement>(null);
+  const arrived = useRef(0);
 
   const shown = name.trim() || t(`${trade}_default`);
-  const a = t(`${trade}_a${picks.a as 1}`);
-  const b = t(`${trade}_b${picks.b as 1}`);
+  const a = t(`${trade}_a${picks.a}`);
+  const b = t(`${trade}_b${picks.b}`);
 
   const go = (next: Stage) => {
     setMoved(true);
@@ -91,6 +93,15 @@ export default function TryIt() {
   const choice = (group: "a" | "b") => (
     <fieldset>
       <legend className="mb-1.5 font-bold">{t(`${trade}_q${group}`)}</legend>
+      {drawnGroup[trade] === group ? (
+        <TradeScene
+          trade={trade}
+          name={`prueba-${group}`}
+          value={picks[group]}
+          labels={[t(`${trade}_${group}1`), t(`${trade}_${group}2`), t(`${trade}_${group}3`)]}
+          onPick={(pick) => setPicks({ ...picks, [group]: pick })}
+        />
+      ) : (
       <div className="flex flex-wrap gap-1.5">
         {options.map((n) => (
           <label key={n}>
@@ -105,6 +116,7 @@ export default function TryIt() {
           </label>
         ))}
       </div>
+      )}
     </fieldset>
   );
 
@@ -181,7 +193,8 @@ export default function TryIt() {
                   {choice("b")}
                   <button
                     type="button"
-                    onClick={() => {
+                    onClick={(event) => {
+                      arrived.current = event.timeStamp;
                       ding(0.38);
                       go("got");
                     }}
@@ -228,19 +241,23 @@ export default function TryIt() {
                   <p className="voz mb-6">{stage === "got" ? t("arrived") : t("closed")}</p>
                   <div className="prueba-nota relative -rotate-2 bg-white p-6 text-tinta shadow-[0_12px_26px_rgb(0_0_0/0.35)]">
                     <p className="text-3xl font-bold leading-none tracking-tight">{t(`${trade}_new`)}</p>
-                    <p className="mt-4 border-t-2 border-tinta pt-3 text-xl">{a}</p>
-                    <p className="text-xl">{b}</p>
+                    <div className="mt-4 flex items-center justify-between gap-4 border-t-2 border-tinta pt-4">
+                      <p className="text-xl leading-snug">{a}<br />{b}</p>
+                      <Mark trade={trade} pick={picks[drawnGroup[trade]]} className={trade === "taller" ? "w-36 shrink-0 max-[359px]:w-24" : "w-24 shrink-0"} />
+                    </div>
                     {stage === "done" && (
                       <p className="prueba-sello">{t(`${trade}_stamp_${answer}`)}</p>
                     )}
                   </div>
                   {stage === "got" && (
-                    <div className="mt-8 grid gap-3">
+                    <div className="prueba-respuestas mt-8 grid gap-3">
                       {(["ok", "alt"] as const).map((reply) => (
                         <button
                           key={reply}
                           type="button"
-                          onClick={() => {
+                          onClick={(event) => {
+                            // Un doble toque al pedir cae justo aquí: no cuenta como respuesta.
+                            if (event.timeStamp - arrived.current < 600) return;
                             setAnswer(reply);
                             go("done");
                           }}
@@ -258,7 +275,8 @@ export default function TryIt() {
         </div>
       </div>
 
-      <div className="marco pb-16 pt-9 lg:pb-24 lg:pt-12">
+      <div className="marco grid gap-x-16 gap-y-12 pb-16 pt-9 lg:grid-cols-[1.2fr_1fr] lg:pb-24 lg:pt-12">
+        <div>
         <p className="voz max-w-[34ch]">{stage === "done" ? t("end") : t("sum")}</p>
         <p className="mt-5 text-xl">
           {t("called")} <span className="sello ml-1 font-bold">{t(`${trade}_sol`)}</span>
@@ -281,6 +299,19 @@ export default function TryIt() {
           )}
         </div>
         <p className="mt-10 max-w-[60ch] text-lg">{t("also")}</p>
+        </div>
+        {/* La misma petición sin la web: se entiende mejor justo después de haberlo probado */}
+        {stage === "done" && (
+          <div className="sueltos">
+            <h3 className="voz">{t("loose")}</h3>
+            <ul className="mt-5 space-y-2 text-lg leading-snug">
+              {([1, 2, 3, 4, 5] as const).map((n) => (
+                <li key={n} style={{ "--i": n } as React.CSSProperties} className="globo globo-respuesta bg-white">{t(`${trade}_m${n}`)}</li>
+              ))}
+            </ul>
+            <p className="mt-5 text-lg">{t("loose_end")}</p>
+          </div>
+        )}
       </div>
       <p role="status" className="sr-only">
         {stage === "got" && `${t(`${trade}_new`)}. ${a}. ${b}.`}
