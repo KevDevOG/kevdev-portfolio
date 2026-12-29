@@ -42,7 +42,7 @@ trabajamos, trabajos que se pueden probar, dudas y contacto.
   una nota de papel, nunca un panel de gestión inventado.
 - Cada oficio se usa a su manera (`TradeScene`): mesa, hueco de la agenda, parte del coche,
   estante, escalera de niveles, hora del día. El mismo dibujo viaja en la nota.
-- Enlace personalizado: `/es?para=Bar+La+Marea&tipo=bar#que-hago`. Tipos: `pelu`, `taller`,
+- Enlace personalizado: `/es?para=Bar+La+Marea&tipo=bar#prueba`. Tipos: `pelu`, `taller`,
   `bar`, `tienda`, `clases`, `otro`. El nombre no se guarda ni pasa a las estadísticas.
 
 ## Gestos de cada sección
@@ -53,6 +53,7 @@ Un gesto por sección, y cada uno cuenta algo de su contenido.
 | Garage Studios | Las letras se mueven como un medidor de sonido | scroll, `.nivel` |
 | KevPhones | El móvil gira como al revisarlo para valorarlo | scroll, `.inspecciona` |
 | Luz y Lila (papelería) | La captura se despliega como un papel | scroll, `FoldedShot` |
+| Qué hago | Una carta: se marca lo que interesa, se apunta en una nota y llega escrito al formulario | al tocar, `Services` |
 | ¿Qué negocio tienes? | El visitante juega los dos lados: pide en el móvil, la nota cruza el mostrador, suena el timbre y contesta | al tocar, `TryIt` |
 | Cómo trabajamos | Entra en diagonal y se endereza; los números caen | scroll y una vez |
 | Contacto | El mensaje se escribe en una nota, se pliega y vuela | al enviar |

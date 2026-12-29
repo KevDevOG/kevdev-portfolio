@@ -338,6 +338,64 @@
     animation: caer 760ms calc(var(--i) * 140ms) both;
   }
 
+  /* La carta de «Qué hago»: se marca y se apunta en la nota */
+  .renglon {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.375rem 1rem;
+    align-items: center;
+    padding: 0.75rem;
+    border-top: 3px solid var(--color-tinta);
+    cursor: pointer;
+  }
+
+  @media (min-width: 1024px) {
+    .renglon {
+      padding-block: 1.125rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .renglon {
+      grid-template-columns: 2rem minmax(0, 1fr) minmax(0, 1.05fr);
+      column-gap: 1.25rem;
+    }
+  }
+
+  .renglon:hover {
+    background: rgb(255 255 255 / 0.5);
+  }
+
+  .renglon-marca {
+    width: 2rem;
+    overflow: visible;
+  }
+
+  .renglon-marca path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    transition: stroke-dashoffset 220ms ease-out;
+  }
+
+  input:checked + .renglon {
+    background: var(--color-melocoton);
+  }
+
+  input:checked + .renglon .renglon-marca path {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  input:focus-visible + .renglon {
+    outline: 3px solid var(--color-tinta);
+    outline-offset: 3px;
+  }
+
+  .apuntado {
+    animation: hablar 320ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  }
+
   /* «¿Qué negocio tienes?»: elegir oficio y probarlo desde los dos lados */
   .oficio {
     display: flex;

@@ -21,19 +21,21 @@ export default function Contact() {
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
-  // «Quiero algo así» rellena el mensaje, sin pisar lo que ya se haya escrito.
+  // La carta y la prueba rellenan el mensaje, cada una con su frase, sin pisar lo que ya se haya escrito.
   useEffect(() => {
     const filled: Record<string, string> = {};
+    const parts = { carta: "", prueba: "" };
     const receive = (event: Event) => {
-      const { business, message } = (event as CustomEvent<ExampleDetail>).detail;
+      const { source, business, message } = (event as CustomEvent<ExampleDetail>).detail;
       const put = (key: "business" | "message", text: string) => {
         const field = form.current?.elements.namedItem(key) as HTMLInputElement | null;
         if (!field || (field.value && field.value !== filled[key])) return;
         field.value = filled[key] = text;
         setDraft((current) => ({ ...current, [key]: text }));
       };
-      put("business", business);
-      put("message", message);
+      if (business) put("business", business);
+      parts[source] = message;
+      put("message", [parts.carta, parts.prueba].filter(Boolean).join(" "));
       setErrors((current) => ({ ...current, message: undefined }));
     };
     window.addEventListener(EXAMPLE_EVENT, receive);

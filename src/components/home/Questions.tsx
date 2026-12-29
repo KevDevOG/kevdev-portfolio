@@ -8,7 +8,7 @@ export default function Questions() {
       <div className="max-w-[760px] lg:ml-auto">
         <h2 id="preguntas-titulo" className="titulo">{t("title")}</h2>
         <div className="mt-8 lg:mt-10">
-          {([1, 2, 3, 4, 5, 6, 7] as const).map((n) => (
+          {([1, 2, 3, 4, 5, 8, 6, 7] as const).map((n) => (
             <details key={n} className="group border-b-2 border-tinta">
               <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 text-xl font-bold leading-snug [&::-webkit-details-marker]:hidden">
                 {t(`q${n}`)}

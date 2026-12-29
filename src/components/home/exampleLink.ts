@@ -19,6 +19,6 @@ export function exampleLink(name: string, trade: Trade) {
   const url = new URL(window.location.pathname, window.location.origin);
   url.searchParams.set("para", clean(name));
   url.searchParams.set("tipo", trade);
-  url.hash = "que-hago";
+  url.hash = "prueba";
   return url.href;
 }

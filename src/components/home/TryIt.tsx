@@ -9,7 +9,7 @@ import { TradeIcon, trades, type Trade } from "./tradeIcons";
 
 /** Lo elegido viaja al formulario para no tener que escribirlo dos veces. */
 export const EXAMPLE_EVENT = "kevdev:ejemplo";
-export type ExampleDetail = { business: string; message: string };
+export type ExampleDetail = { source: "carta" | "prueba"; business?: string; message: string };
 
 type Stage = "ask" | "got" | "done";
 const never = () => () => {};
@@ -65,6 +65,7 @@ export default function TryIt() {
 
   const want = () => {
     const detail: ExampleDetail = {
+      source: "prueba",
       business: name.trim() || (trade === "otro" ? "" : t(`${trade}_name`)),
       message: t("draft", { solution: t(`${trade}_sol`) }),
     };
@@ -121,9 +122,9 @@ export default function TryIt() {
   );
 
   return (
-    <section id="que-hago" aria-labelledby="que-hago-titulo" className="overflow-clip bg-niebla">
+    <section id="prueba" aria-labelledby="prueba-titulo" className="overflow-clip bg-niebla">
       <div className="marco pb-10 pt-16 lg:pb-12 lg:pt-24">
-        <h2 id="que-hago-titulo" className="titulo max-w-[16ch]">{guest.name ? t("guest_title", { name: guest.name }) : t("title")}</h2>
+        <h2 id="prueba-titulo" className="titulo max-w-[16ch]">{guest.name ? t("guest_title", { name: guest.name }) : t("title")}</h2>
         <p className="mt-5 max-w-[48ch] text-xl">{guest.name ? t("guest_intro") : t("intro")}</p>
 
         <fieldset className="mt-8 grid grid-cols-3 gap-2 lg:grid-cols-6 lg:gap-3">

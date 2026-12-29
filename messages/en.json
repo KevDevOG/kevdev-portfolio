@@ -14,7 +14,7 @@
   },
   "Hero": {
     "title": "Let your business be less work.",
-    "text": "I’m Kevin and I build custom websites for small businesses in Gran Canaria.",
+    "text": "I’m Kevin. I build websites, shops and software for Gran Canaria businesses.",
     "cta": "Write to me",
     "bell_tidy": "Ring the bell to tidy up",
     "bell_mess": "Ring again to bring back the mess",
@@ -87,7 +87,7 @@
   "FAQ": {
     "title": "Normal questions before writing.",
     "q1": "How much does it cost?",
-    "a1": "It depends on what it has to do. A one-page site is not the same as a shop. Tell me your case and I’ll send you a quote for what we agree.",
+    "a1": "It depends on what it has to do. A one-page site is not the same as a shop or a program. Tell me your case and I’ll send you a quote for what we agree.",
     "q2": "How long does it take?",
     "a2": "A simple site, less. One with bookings or a shop, more. I tell you the timing before we start.",
     "q3": "I’m not good with computers. Will I manage?",
@@ -99,7 +99,9 @@
     "q6": "What if I want to change something later?",
     "a6": "Write to me. I can take care of changes and maintenance if you like. It’s not compulsory.",
     "q7": "Do you work outside Gran Canaria?",
-    "a7": "Yes. We talk by phone, WhatsApp or video call."
+    "a7": "Yes. We talk by phone, WhatsApp or video call.",
+    "q8": "Will you get me to the top of Google?",
+    "a8": "Nobody can promise you that. What I can do is prepare your site properly, look after your Google listing and show you how it’s going."
   },
   "Contact": {
     "title": "Tell me, I’m reading.",
@@ -138,7 +140,7 @@
   },
   "Metadata": {
     "title": "KevDev Studio | Websites and tools for businesses in Gran Canaria",
-    "description": "Websites, bookings, online shops and custom tools for freelancers and small businesses. Kevin Ochoa’s technology studio in Gran Canaria."
+    "description": "Websites, online shops, bookings, Google ranking, custom software and automation for small businesses. Kevin Ochoa’s studio in Gran Canaria."
   },
   "LegalNotice": {
     "meta_title": "Legal Notice | KevDev Studio",
@@ -201,7 +203,7 @@
   },
   "Hello": {
     "title": "Hi, I’m Kevin.",
-    "p1": "I work from Las Palmas and build websites for people who have a business and not much time.",
+    "p1": "I work from Las Palmas and build websites and software for people who have a business and not much time.",
     "p2": "I have one too: I buy and sell iPhones. So I know what it’s like to serve someone while three messages come in.",
     "p3": "If you write, I’m the one who replies. And if we work together, I’m the one who builds it.",
     "n1": "I explain it without jargon.",
@@ -396,12 +398,54 @@
     "s3_t": "I build it and you try it",
     "s3_me": "I build it and show it to you before anyone else sees it.",
     "s3_you": "You try it with real cases from your business and tell me what you’d change.",
-    "s4_t": "It goes live",
+    "s4_t": "It’s up and running",
     "s4_me": "I get it running and explain how to use it.",
     "s4_you": "You start using it. If you like, I can look after it."
   },
   "Projects": {
     "title": "Work you can open and try.",
     "intro": "These are real, live websites. Go in, press the buttons and see how they work."
+  },
+  "Services": {
+    "title": "I don’t just build websites.",
+    "intro": "Here’s the menu. Tick whatever sounds good and send it to me, already written down. If you’re not sure, that’s fine too.",
+    "front": "What your customers see",
+    "back": "What takes work off your hands",
+    "after": "And once it’s running",
+    "web": "Websites",
+    "web_d": "So it’s clear what you do, where you are and how to reach you.",
+    "shop": "Online shops",
+    "shop_d": "You show your products and people order from their phone.",
+    "booking": "Appointments and bookings",
+    "booking_d": "They ask for a day and time on your site. It reaches you in order and you reply.",
+    "quote": "Quotes through your site",
+    "quote_d": "Customers explain what they need, with photos if it helps.",
+    "custom": "Software made for you",
+    "custom_d": "Your customers, orders and jobs in one place, not in three notebooks.",
+    "auto": "Tasks that do themselves",
+    "auto_d": "Alerts, reminders or lists you now do by hand.",
+    "connect": "Connecting what you already use",
+    "connect_d": "Your site, email and spreadsheets, with no copy and paste.",
+    "ai": "Useful artificial intelligence",
+    "ai_d": "It sums up messages, sorts documents or prepares replies. You decide.",
+    "care": "Maintenance",
+    "care_d": "Changes, fixes and questions. You write to me and I take care of it.",
+    "note": "Your note",
+    "empty": "Still blank. Tick something on the menu or just write to me.",
+    "send": "Write to me with this",
+    "send_empty": "Write to me",
+    "draft": "I’m interested in: {list}.",
+    "count": "{count, plural, one {# thing noted} other {# things noted}}",
+    "found": "What helps people find you",
+    "seo": "Google ranking (SEO)",
+    "seo_d": "So Google understands your site and can show it to people looking for what you do.",
+    "maps": "Google listing and map",
+    "maps_d": "Your hours, photos and directions, in place on the map.",
+    "brand": "Logo and brand image",
+    "brand_d": "Logo, colours and templates for your social media, matching your site.",
+    "words": "Words people understand",
+    "words_d": "I help you explain what you do in plain language.",
+    "measure": "Knowing if it works",
+    "measure_d": "How many people visit, what they look at and what could be better."
   }
 }

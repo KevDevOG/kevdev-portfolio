@@ -6,6 +6,7 @@ import GarageCase from "@/components/home/GarageCase";
 import KevPhonesCase from "@/components/home/KevPhonesCase";
 import MoreWork from "@/components/home/MoreWork";
 import Hello from "@/components/home/Hello";
+import Services from "@/components/home/Services";
 import TryIt from "@/components/home/TryIt";
 import HowWeWork from "@/components/home/HowWeWork";
 import ProjectsIntro from "@/components/home/ProjectsIntro";
@@ -23,6 +24,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <main id="contenido">
         <Hero />
         <Hello />
+        <Services />
         <TryIt />
         <HowWeWork />
         <div id="proyectos">

@@ -14,7 +14,7 @@
   },
   "Hero": {
     "title": "Que tu negocio te dé menos trabajo.",
-    "text": "Soy Kevin y hago webs a medida para negocios pequeños de Gran Canaria.",
+    "text": "Soy Kevin y hago webs, tiendas y programas para negocios canarios.",
     "cta": "Escríbeme",
     "bell_tidy": "Toca el timbre y pon orden",
     "bell_mess": "Tócalo otra vez y vuelve el lío",
@@ -87,11 +87,11 @@
   "FAQ": {
     "title": "Dudas normales antes de escribirme.",
     "q1": "¿Cuánto cuesta?",
-    "a1": "Depende de lo que tenga que hacer. No es lo mismo una web de una página que una tienda. Me cuentas tu caso y te paso un presupuesto para lo que acordemos.",
+    "a1": "Depende de lo que tenga que hacer. No es lo mismo una web de una página que una tienda o un programa. Me cuentas tu caso y te paso un presupuesto para lo que acordemos.",
     "q2": "¿Cuánto tarda?",
     "a2": "Una web sencilla, menos. Una con reservas o tienda, más. Te digo el plazo antes de empezar.",
     "q3": "No entiendo de informática. ¿Me voy a apañar?",
-    "a3": "Sí. No tienes que saber de tecnología, solo de tu negocio. La pruebas antes de publicarla y te explico cómo usarla.",
+    "a3": "Sí. No tienes que saber de tecnología, solo de tu negocio. Lo pruebas antes de que esté en marcha y te explico cómo usarlo.",
     "q4": "¿Qué tengo que preparar?",
     "a4": "Para hablar, nada. Después me vendrán bien tus textos, tus fotos y tu logo, si los tienes.",
     "q5": "Ya tengo web. ¿Hay que tirarla?",
@@ -99,7 +99,9 @@
     "q6": "¿Y si después quiero cambiar algo?",
     "a6": "Me escribes. Puedo encargarme de los cambios y del mantenimiento, si quieres. No es obligatorio.",
     "q7": "¿Trabajas fuera de Gran Canaria?",
-    "a7": "Sí. Hablamos por teléfono, WhatsApp o videollamada."
+    "a7": "Sí. Hablamos por teléfono, WhatsApp o videollamada.",
+    "q8": "¿Me pones el primero en Google?",
+    "a8": "Eso no te lo puede prometer nadie. Lo que sí puedo es dejar tu web bien preparada, cuidar tu ficha de Google y enseñarte cómo va."
   },
   "Contact": {
     "title": "Cuéntame, te leo.",
@@ -138,7 +140,7 @@
   },
   "Metadata": {
     "title": "KevDev Studio | Webs y herramientas para negocios en Gran Canaria",
-    "description": "Webs, reservas, tiendas y herramientas a medida para autónomos y pequeños negocios. Estudio tecnológico de Kevin Ochoa en Gran Canaria."
+    "description": "Webs, tiendas online, reservas, posicionamiento en Google, programas a medida y automatización para pequeños negocios. Estudio de Kevin Ochoa en Gran Canaria."
   },
   "LegalNotice": {
     "meta_title": "Aviso Legal | KevDev Studio",
@@ -201,9 +203,9 @@
   },
   "Hello": {
     "title": "Hola, soy Kevin.",
-    "p1": "Trabajo desde Las Palmas y hago webs para gente que tiene un negocio y poco tiempo.",
+    "p1": "Trabajo desde Las Palmas y hago webs y programas para gente que tiene un negocio y poco tiempo.",
     "p2": "También tengo el mío: compro y vendo iPhone. Así que sé lo que es atender a alguien mientras te entran tres mensajes.",
-    "p3": "Si me escribes, te contesto yo. Y si trabajamos juntos, la web la hago yo.",
+    "p3": "Si me escribes, te contesto yo. Y si trabajamos juntos, el trabajo lo hago yo.",
     "n1": "Te lo explico sin palabras raras.",
     "n2": "Sabes el precio y el plazo antes de empezar.",
     "n3": "Si no necesitas una web nueva, te lo digo.",
@@ -393,15 +395,57 @@
     "s2_t": "Te digo qué haría y cuánto cuesta",
     "s2_me": "Te lo paso por escrito: qué incluye, el precio y cuándo estaría.",
     "s2_you": "Lo lees con calma y decides. Si no te encaja, no pasa nada.",
-    "s3_t": "La hago y tú la pruebas",
-    "s3_me": "La construyo y te la enseño antes de que la vea nadie.",
-    "s3_you": "La pruebas con casos reales de tu negocio y me dices qué cambiarías.",
-    "s4_t": "Se publica",
-    "s4_me": "La pongo en marcha y te explico cómo usarla.",
-    "s4_you": "Empiezas a usarla. Si quieres, yo me encargo de mantenerla."
+    "s3_t": "Lo hago y tú lo pruebas",
+    "s3_me": "Lo construyo y te lo enseño antes de que lo vea nadie.",
+    "s3_you": "Lo pruebas con casos reales de tu negocio y me dices qué cambiarías.",
+    "s4_t": "Se pone en marcha",
+    "s4_me": "Lo dejo funcionando y te explico cómo usarlo.",
+    "s4_you": "Empiezas a usarlo. Si quieres, yo me encargo de mantenerlo."
   },
   "Projects": {
     "title": "Trabajos que puedes abrir y probar.",
     "intro": "Son webs reales, publicadas. Entra, toca los botones y mira cómo van."
+  },
+  "Services": {
+    "title": "No solo hago webs.",
+    "intro": "Esta es la carta. Marca lo que te suene bien y me lo mandas apuntado. Si no lo tienes claro, también vale.",
+    "front": "Lo que ven tus clientes",
+    "back": "Lo que te quita trabajo a ti",
+    "after": "Y cuando ya está en marcha",
+    "web": "Webs",
+    "web_d": "Que se entienda qué haces, dónde estás y cómo hablar contigo.",
+    "shop": "Tiendas online",
+    "shop_d": "Enseñas tus productos y te hacen el pedido desde el móvil.",
+    "booking": "Citas y reservas",
+    "booking_d": "Te piden día y hora por la web. Te llega ordenado y tú contestas.",
+    "quote": "Presupuestos por la web",
+    "quote_d": "El cliente te explica lo que necesita, con fotos si hacen falta.",
+    "custom": "Programas a tu medida",
+    "custom_d": "Tus clientes, pedidos y encargos en un solo sitio, no en tres libretas.",
+    "auto": "Tareas que se hacen solas",
+    "auto_d": "Avisos, recordatorios o listas que ahora haces a mano.",
+    "connect": "Conectar lo que ya usas",
+    "connect_d": "Tu web, tu correo y tus hojas de cálculo, sin copiar y pegar.",
+    "ai": "Inteligencia artificial útil",
+    "ai_d": "Resume mensajes, ordena documentos o prepara respuestas. Tú decides.",
+    "care": "Mantenimiento",
+    "care_d": "Cambios, arreglos y dudas. Me escribes y me encargo yo.",
+    "note": "Tu nota",
+    "empty": "Todavía está en blanco. Marca algo de la carta o escríbeme directamente.",
+    "send": "Escríbeme con esto",
+    "send_empty": "Escríbeme",
+    "draft": "Me interesa esto: {list}.",
+    "count": "{count, plural, one {# cosa apuntada} other {# cosas apuntadas}}",
+    "found": "Lo que hace que te encuentren",
+    "seo": "Posicionamiento en Google (SEO)",
+    "seo_d": "Que Google entienda tu web y la pueda enseñar a quien busca lo que haces.",
+    "maps": "Ficha de Google y mapa",
+    "maps_d": "Tu horario, tus fotos y cómo llegar, bien puestos en el mapa.",
+    "brand": "Logo e imagen de marca",
+    "brand_d": "Logo, colores y plantillas para tus redes, a juego con tu web.",
+    "words": "Textos que se entienden",
+    "words_d": "Te ayudo a contar lo que haces con palabras claras.",
+    "measure": "Saber si funciona",
+    "measure_d": "Cuánta gente entra, qué mira y qué se podría mejorar."
   }
 }
