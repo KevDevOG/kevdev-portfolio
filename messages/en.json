@@ -161,32 +161,32 @@
     "description": "Websites, bookings, online shops and custom tools for freelancers and small businesses. Kevin Ochoa’s technology studio in Gran Canaria."
   },
   "LegalNotice": {
-    "meta_title": "Legal Notice | Kev Dev",
-    "meta_description": "Legal information for the personal portfolio of Kevin Ochoa González, web developer under the Kev Dev brand.",
+    "meta_title": "Legal Notice | KevDev Studio",
+    "meta_description": "Legal information for the website of KevDev Studio, the studio of Kevin Ochoa González.",
     "title": "Legal Notice",
     "section_owner": "Site owner",
     "owner_name": "Kevin Ochoa González",
-    "section_brand": "Visual / professional brand",
-    "brand_name": "Kev Dev",
+    "section_brand": "Studio name",
+    "brand_name": "KevDev Studio",
     "section_location": "General location",
     "location_val": "Las Palmas de Gran Canaria, Spain",
     "section_contact": "Contact",
     "contact_email": "kevinochoa4b@gmail.com",
     "contact_phone": "+34 613 015 310",
     "section_purpose": "Purpose of the site",
-    "purpose_text": "This site is a personal portfolio for showcasing projects and web development services.",
+    "purpose_text": "This site presents KevDev Studio, its projects and its web development services.",
     "section_prices": "Indicative prices",
     "prices_text": "Published prices are indicative and may vary depending on scope, features, content, and required maintenance.",
     "section_content": "Content ownership",
-    "content_text": "All content, texts, design, the Kev Dev brand, and visual assets are part of the personal portfolio, except externally sourced resources that are explicitly indicated.",
+    "content_text": "The texts, design, KevDev Studio brand and visual assets belong to the site owner. The brands, content and screenshots of other projects belong to their owners.",
     "section_prohibition": "Unauthorised use",
     "prohibition_text": "Copying, reproducing, or reusing the design, texts, or brand without express permission from the owner is not permitted.",
     "section_liability": "Liability disclaimer",
     "liability_text": "The owner is not liable for misuse of the published information or for the content of any external links."
   },
   "PrivacyPolicy": {
-    "meta_title": "Privacy Policy | Kev Dev",
-    "meta_description": "Privacy policy for the personal portfolio of Kevin Ochoa González. Information on how personal data is handled.",
+    "meta_title": "Privacy Policy | KevDev Studio",
+    "meta_description": "How KevDev Studio handles the data you send when you get in touch.",
     "title": "Privacy Policy",
     "section_controller": "Data controller",
     "controller_name": "Kevin Ochoa González",
@@ -206,17 +206,17 @@
     "section_rights": "Your rights",
     "rights_text": "You may exercise your rights of access, rectification, erasure, objection, and other applicable rights by writing to the contact email.",
     "section_no_form": "Contact form",
-    "no_form_text": "In this version of the portfolio there is no contact form that stores data in a database."
+    "no_form_text": "The form prepares a message and opens it in WhatsApp. This website does not store what you type. The message is only sent if you confirm it in WhatsApp."
   },
   "CookiePolicy": {
-    "meta_title": "Cookie Policy | Kev Dev",
-    "meta_description": "Cookie policy for the personal portfolio of Kevin Ochoa González. Information on cookie usage on this site.",
+    "meta_title": "Cookie Policy | KevDev Studio",
+    "meta_description": "Information about the use of cookies on the KevDev Studio website.",
     "title": "Cookie Policy",
     "section_current": "Current status",
-    "current_text": "This website does not use analytics, advertising, or third-party tracking cookies in its current version.",
+    "current_text": "This website does not use analytics, advertising or tracking cookies. Visits are counted with Vercel Web Analytics, which works without cookies.",
     "section_technical": "Technical cookies",
-    "technical_text": "Technical cookies necessary for correct site functionality may be present if required by future features.",
+    "technical_text": "Just one: NEXT_LOCALE. It remembers the language you chose and is deleted when you close the browser.",
     "section_future": "Future changes",
-    "future_text": "If analytics, measurement tools, or external services requiring cookies are added in the future, this policy will be updated and the corresponding notice will be displayed."
+    "future_text": "If services that use other cookies are added in the future, this policy will be updated and the corresponding notice will be displayed."
   }
 }

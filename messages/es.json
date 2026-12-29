@@ -161,32 +161,32 @@
     "description": "Webs, reservas, tiendas y herramientas a medida para autónomos y pequeños negocios. Estudio tecnológico de Kevin Ochoa en Gran Canaria."
   },
   "LegalNotice": {
-    "meta_title": "Aviso Legal | Kev Dev",
-    "meta_description": "Información legal del portfolio personal de Kevin Ochoa González, desarrollador web bajo la marca Kev Dev.",
+    "meta_title": "Aviso Legal | KevDev Studio",
+    "meta_description": "Información legal de la web de KevDev Studio, el estudio de Kevin Ochoa González.",
     "title": "Aviso Legal",
     "section_owner": "Titular del sitio",
     "owner_name": "Kevin Ochoa González",
-    "section_brand": "Marca visual / profesional",
-    "brand_name": "Kev Dev",
+    "section_brand": "Nombre del estudio",
+    "brand_name": "KevDev Studio",
     "section_location": "Ubicación general",
     "location_val": "Las Palmas de Gran Canaria, España",
     "section_contact": "Contacto",
     "contact_email": "kevinochoa4b@gmail.com",
     "contact_phone": "+34 613 015 310",
     "section_purpose": "Finalidad del sitio",
-    "purpose_text": "Este sitio es un portfolio personal para la presentación de proyectos y servicios de desarrollo web.",
+    "purpose_text": "Este sitio presenta KevDev Studio, sus proyectos y sus servicios de desarrollo web.",
     "section_prices": "Precios orientativos",
     "prices_text": "Los precios publicados son orientativos y pueden variar según el alcance, las funcionalidades, el contenido y el mantenimiento requerido.",
     "section_content": "Propiedad de los contenidos",
-    "content_text": "Los contenidos, textos, diseño, marca Kev Dev y recursos visuales forman parte del portfolio personal, salvo recursos externos indicados explícitamente.",
+    "content_text": "Los textos, el diseño, la marca KevDev Studio y los recursos visuales pertenecen al titular del sitio. Las marcas, los contenidos y las capturas de otros proyectos pertenecen a sus dueños.",
     "section_prohibition": "Uso no autorizado",
     "prohibition_text": "No se permite copiar, reproducir o reutilizar el diseño, los textos o la marca sin autorización expresa del titular.",
     "section_liability": "Exención de responsabilidad",
     "liability_text": "El titular no se responsabiliza del uso indebido de la información publicada ni de los contenidos de enlaces externos."
   },
   "PrivacyPolicy": {
-    "meta_title": "Política de Privacidad | Kev Dev",
-    "meta_description": "Política de privacidad del portfolio personal de Kevin Ochoa González. Información sobre el tratamiento de datos personales.",
+    "meta_title": "Política de Privacidad | KevDev Studio",
+    "meta_description": "Cómo trata KevDev Studio los datos que envías al ponerte en contacto.",
     "title": "Política de Privacidad",
     "section_controller": "Responsable del tratamiento",
     "controller_name": "Kevin Ochoa González",
@@ -206,17 +206,17 @@
     "section_rights": "Derechos",
     "rights_text": "Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición y otros derechos aplicables escribiendo al email de contacto.",
     "section_no_form": "Formulario de contacto",
-    "no_form_text": "En esta versión del portfolio no existe formulario de contacto con almacenamiento en base de datos."
+    "no_form_text": "El formulario prepara un mensaje y lo abre en WhatsApp. Esta web no guarda lo que escribes. El mensaje solo se envía si lo confirmas en WhatsApp."
   },
   "CookiePolicy": {
-    "meta_title": "Política de Cookies | Kev Dev",
-    "meta_description": "Política de cookies del portfolio personal de Kevin Ochoa González. Información sobre el uso de cookies en este sitio.",
+    "meta_title": "Política de Cookies | KevDev Studio",
+    "meta_description": "Información sobre el uso de cookies en la web de KevDev Studio.",
     "title": "Política de Cookies",
     "section_current": "Estado actual",
-    "current_text": "Esta web no utiliza cookies de análisis, publicidad ni seguimiento de terceros en esta versión.",
+    "current_text": "Esta web no utiliza cookies de análisis, publicidad ni seguimiento. Las visitas se cuentan con Vercel Web Analytics, que funciona sin cookies.",
     "section_technical": "Cookies técnicas",
-    "technical_text": "Pueden existir cookies técnicas necesarias si alguna funcionalidad futura las requiere para el correcto funcionamiento del sitio.",
+    "technical_text": "Una sola: NEXT_LOCALE. Recuerda el idioma que has elegido y se borra al cerrar el navegador.",
     "section_future": "Cambios futuros",
-    "future_text": "Si en el futuro se añaden analíticas, medición o servicios externos que usen cookies, se actualizará esta política y se añadirá el aviso correspondiente."
+    "future_text": "Si en el futuro se añaden servicios que usen otras cookies, se actualizará esta política y se añadirá el aviso correspondiente."
   }
 }
